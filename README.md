@@ -6,9 +6,7 @@
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?logo=javascript&logoColor=black&style=flat-square)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Create React App](https://img.shields.io/badge/Create%20React%20App-5.0.1-09D3AC?logo=createreactapp&logoColor=white&style=flat-square)](https://create-react-app.dev/)
 [![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-5FA04E?logo=nodedotjs&logoColor=white&style=flat-square)](https://nodejs.org/)
-[![C304](https://img.shields.io/badge/C304-Cloud%20App%20Development-0B3D91?style=flat-square)](#setup-and-run)
-[![CA1](https://img.shields.io/badge/CA1-Frontend%20Prototype-2F6F4E?style=flat-square)](#ca1-submission-checklist)
-[![Academic project](https://img.shields.io/badge/Academic-project-6B7280?style=flat-square)](#academic-integrity-and-ai-use)
+![Status](https://img.shields.io/badge/Status-active-brightgreen?style=flat-square)
 
 **C304 Cloud App Development** · CA1 Frontend Solution Proposal and Prototype · AY2026 Semester 2
 
