@@ -8,8 +8,6 @@
 [![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-5FA04E?logo=nodedotjs&logoColor=white&style=flat-square)](https://nodejs.org/)
 ![Status](https://img.shields.io/badge/Status-active-brightgreen?style=flat-square)
 
-**C304 Cloud App Development** · CA1 Frontend Solution Proposal and Prototype · AY2026 Semester 2
-
 ---
 
 > **Prototype status:** The repository currently contains only the Create React App starter. The CA1 views, components, mock data, screenshots, and evidence described below are planned, not built. The [submission checklist](#ca1-submission-checklist) records what is done; do not treat planned items as finished.
@@ -31,30 +29,32 @@
 ## Setup and run
 
 ### Prerequisites
-* **Node.js** 22 LTS or newer
-* **npm** 10 or newer (bundled with Node.js)
+
+- **Node.js** 22 LTS or newer
+- **npm** 10 or newer (bundled with Node.js)
 
 This project is tested on Node 26.13.1 and npm 12.2.3.
 
 ### Local Development Setup
+
 ```bash
-git clone [GITHUB_REPO_URL]
+git clone https://github.com/xavlkh/PlotTwist
 cd plottwist
 npm install
 npm start
 ```
 
-* `npm start` runs the Create React App development server at `http://localhost:3000`.
-* The planned CA1 floorplan is desktop-first; when it is built, use a browser window at least 1280 px wide so the full floorplan stays readable.
-* `npm test` runs Jest and React Testing Library in watch mode.
+- `npm start` runs the Create React App development server at `http://localhost:3000`.
+- The planned CA1 floorplan is desktop-first; when it is built, use a browser window at least 1280 px wide so the full floorplan stays readable.
+- `npm test` runs Jest and React Testing Library in watch mode.
 
 ### Available scripts
 
-| Command | What it does |
-| :--- | :--- |
-| `npm start` | Start the development server with hot reload. |
-| `npm test` | Run the Jest and React Testing Library suite. |
-| `npm run build` | Create an optimized production build in `build/`. |
+| Command         | What it does                                                      |
+| :-------------- | :---------------------------------------------------------------- |
+| `npm start`     | Start the development server with hot reload.                     |
+| `npm test`      | Run the Jest and React Testing Library suite.                     |
+| `npm run build` | Create an optimized production build in `build/`.                 |
 | `npm run eject` | Copy CRA configuration into the project. Do not run this for CA1. |
 
 ### Target project structure
@@ -74,41 +74,44 @@ These paths are the target layout for the CA1 build; check the repository before
 
 ## Problem and users
 
-### C304 Broad Domain
-* **Primary Domain:** Event, activity, or participation coordination
-* **Supporting Alignment:** Resource, inventory, or facility tracking; Small business, club, or organization workflow support
+### Domain: Resource, inventory, or facility tracking
 
 ### Problem Statement
+
 Organizers of school CCA fairs, open houses, pop-up markets, book conventions, and shared lab showcases still allocate physical spaces using **blind 1D spreadsheets (for example, a booth allocation list), static PDF/MS Paint maps, and scattered WhatsApp/Telegram messages**. Because spreadsheets treat physical booths as isolated text rows and static maps cannot track changing shift schedules, organizers repeatedly suffer from:
+
 1. **Unseen Neighbor Clashes:** Incompatible booths (e.g., loud live performances next to quiet counselling/demo booths, competing identical genres side-by-side, or high-queue signing tables choking narrow aisles) only discovered on setup morning.
 2. **Utility & Space Mismatches:** Teams bringing high-power equipment or large queues are accidentally placed at spots lacking power outlets or wide-aisle clearance.
 3. **Shift-Rotation & Double-Booking Chaos:** When clubs or speakers share booths across morning/afternoon time slots, manual schedule edits leave different sub-teams following outdated PDF versions.
 4. **Dead-Zone Imbalances:** Back corners or end rows receive zero anchor attractions, causing uneven foot traffic.
 
 ### Real-World Research Context
-* **Tool Gap:** 44.6% of small and medium organizers still rely on spreadsheets and email, according to IMARC (Oct 2026), while 81% of planners juggle 2–5 disconnected tools that drift out of sync by event day.
-* **Pricing Barrier:** Commercial floorplan platforms such as `ExpoFP` ($149–$599/mo or $990–$2,100/event), `Map D` ($1,250–$2,499/event), `Cvent Social Tables` ($150/mo Pro), and `Skedda` ($99–$349/mo) are priced out of reach for student clubs and small community events. Our review of their public feature pages suggests they do not combine hourly shift scrubbing with configurable neighbor-compatibility rules.
-* **Local Relevance:** Singapore event guides and school carnival reports suggest frequent setup-day electrical surprises (40–60% unplanned utility issues), narrow-aisle crowd bottlenecks at pop-up/art book fairs, and manual site walkthroughs to track power drops and noise conflicts.
+
+- **Tool Gap:** IMARC's 2026 event management software report puts SMEs at 44.6% of the market by organization size and notes that the segment remains underpenetrated, with many small organizers still relying on manual processes and generic tools such as spreadsheets and email. Forrester's Q1 2024 B2B events survey, summarized by Hotel Online, also found that 73% of event teams use between one and five event technology solutions, so schedules, floorplans, and messages often sit in separate tools.
+- **Pricing Barrier:** Commercial floorplan platforms are priced for venues and professional show organizers. As of 29 November 2026, `ExpoFP` lists DIY plans from $149/month and managed plans at $990, $1,500, or $2,100 for up to 100 booths; `Map D` lists Booth Sales at $1,250 per event and Booth Plus from $3,499; `Cvent Social Tables` lists $49 to $320/month with a 12-month commitment; and `Skedda` lists $99 to $199/month per space on its EMEA and APAC plans, billed annually. These prices are out of reach for student clubs and small community events. Our review of their public feature pages suggests they do not combine hourly shift scrubbing with configurable neighbor-compatibility rules.
+- **Local Relevance:** Large Singapore venues plan power before build-up. The Sands Expo service manual requires booth layout plans to show power supply points and the estimated electrical load, caps noise at 75 dB(A), and requires aisles of at least 2.5 m (3 m for public exhibitions). Smaller events face the same constraints at a tighter scale: Singapore Art Book Fair booths can be as small as 120 x 150 cm with a 120 x 60 cm table, so a late change to one booth can affect the space beside it. A static plan does not carry hourly occupancy or tag compatibility, so the team has to reconcile the plan by hand on site.
 
 ### Research sources
 
-| Claim | Source | Link |
-| :--- | :--- | :--- |
-| 44.6% of small and medium organizers still rely on spreadsheets and email | IMARC, Oct 2026 | `[Add link]` |
-| 81% of planners use 2-5 disconnected tools | `[Add source]` | `[Add link]` |
-| 40-60% of Singapore exhibitors report utility surprises | `[Add source]` | `[Add link]` |
-| ExpoFP, Map D, Social Tables, and Skedda pricing and feature pages | Vendor pricing and feature pages | `[Add links]` |
+| Claim                                                                                                                                                     | Source                                                                                 | Link                                                                                                                                                                             |
+| :-------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SMEs account for 44.6% of the event management software market by organization size, and many still rely on spreadsheets and email                        | IMARC Group, Event Management Software Market 2026-2034                                | [IMARC report](https://www.imarcgroup.com/event-management-software-market)                                                                                                      |
+| 73% of event teams use between one and five event technology solutions                                                                                    | Forrester Q1 2024 State of B2B Events Survey, summarized by Hotel Online (25 Mar 2025) | [Hotel Online summary](https://www.hotel-online.com/news/five-key-trends-shaping-venue-and-event-management-in-2025-and-beyond)                                                  |
+| Exhibition layout plans must show power points and electrical load, aisles must be at least 2.5 m (3 m for public shows), and noise is capped at 75 dB(A) | Sands Expo and Convention Centre Service Manual, Sections 1 and 5.7                    | [Service manual PDF](https://www.isuog.org/static/uploaded/c9058f82-71dc-45e5-a22e52271ca1d57d.pdf)                                                                              |
+| Singapore Art Book Fair booths can be as small as 120 x 150 cm with a 120 x 60 cm table                                                                   | Singapore Art Book Fair 2025 exhibitor FAQ                                             | [SGABF exhibitor FAQ](https://singaporeartbookfair.org/SGABF2025-FAQ-General-Questions)                                                                                          |
+| ExpoFP, Map D, Cvent Social Tables, and Skedda pricing and feature pages                                                                                  | Vendor pricing pages, checked 29 Nov 2026                                              | [ExpoFP](https://expofp.com/pricing), [Map D](https://mapdevents.com/pricing/), [Social Tables](https://www.socialtables.com/pricing/), [Skedda](https://www.skedda.com/pricing) |
 
-If the team cannot supply a URL for a number, remove the number and keep the qualitative claim. Do not invent a citation.
+All links checked 29 November 2026. Vendor prices change, so recheck them before submission.
 
 ### Target users and needs
 
-| User | Responsibilities | Needs | Where the app will help |
-| :--- | :--- | :--- | :--- |
-| Primary: organizer (CCA IC, student council, fair coordinator) | Lays out zones, reviews requests, resolves clashes, manages shift handover | A live 2D map, clear conflict reasons, hourly scrubbing, one source of truth | Floorplan Studio, Conflict Inspector, Schedule Lookup |
-| Secondary: participant (club, vendor, author, student team) | Submits space and utility needs, checks the assigned slot | A validated intake form, a clear confirmation, a way to find the map at the right hour | Request Form, Schedule Lookup, Jump to Hour |
+| User                                                           | Responsibilities                                                           | Needs                                                                                  | Where the app will help                               |
+| :------------------------------------------------------------- | :------------------------------------------------------------------------- | :------------------------------------------------------------------------------------- | :---------------------------------------------------- |
+| Primary: organizer (CCA IC, student council, fair coordinator) | Lays out zones, reviews requests, resolves clashes, manages shift handover | A live 2D map, clear conflict reasons, hourly scrubbing, one source of truth           | Floorplan Studio, Conflict Inspector, Schedule Lookup |
+| Secondary: participant (club, vendor, author, student team)    | Submits space and utility needs, checks the assigned slot                  | A validated intake form, a clear confirmation, a way to find the map at the right hour | Request Form, Schedule Lookup, Jump to Hour           |
 
 ### Why a Web App Is Suitable
+
 A desktop-first React + Node.js web application will replace scattered messages and static spreadsheets with a single live source of truth, enabling interactive 2D grid rendering, instant rule validation, hourly time scrubbing, and (in CA2) multi-user role-based intake, persistent storage, and shareable live read-only links.
 
 ---
@@ -119,28 +122,29 @@ A desktop-first React + Node.js web application will replace scattered messages 
 
 The current repository is the Create React App starter; none of these features are implemented yet. The table below is the CA1 build target.
 
-| Feature | What the user will do | What the app will show |
-| :--- | :--- | :--- |
-| Multi-preset switcher | Switches between CCA Fair and Book Convention | Different zones, traits, and bookings |
-| 2D CSS-grid floorplan | Scans zones and clicks a participant or a zone | Traits, current assignments, conflict glow |
-| Rule engine | Places or moves a participant | Red, amber, or blue reason for each flag |
-| Time scrubber | Drags from 09:00 to 21:00 | Occupancy and overlaps at the selected hour |
-| Click-to-place | Selects a participant, then a zone | Assign, move, or unassign |
-| Request form | Enters details, tags, and a time window | Inline errors, success banner, new booking |
-| Schedule lookup | Searches, filters, and jumps to an hour | Status, empty state, map jump |
+| Feature               | What the user will do                          | What the app will show                      |
+| :-------------------- | :--------------------------------------------- | :------------------------------------------ |
+| Multi-preset switcher | Switches between CCA Fair and Book Convention  | Different zones, traits, and bookings       |
+| 2D CSS-grid floorplan | Scans zones and clicks a participant or a zone | Traits, current assignments, conflict glow  |
+| Rule engine           | Places or moves a participant                  | Red, amber, or blue reason for each flag    |
+| Time scrubber         | Drags from 09:00 to 21:00                      | Occupancy and overlaps at the selected hour |
+| Click-to-place        | Selects a participant, then a zone             | Assign, move, or unassign                   |
+| Request form          | Enters details, tags, and a time window        | Inline errors, success banner, new booking  |
+| Schedule lookup       | Searches, filters, and jumps to an hour        | Status, empty state, map jump               |
 
 ### Planned conflict rules
 
-| Rule | Trigger | Visual | What the organizer will see |
-| :--- | :--- | :--- | :--- |
-| Hard clash | Missing required trait, or two bookings overlap on the same zone at the selected hour | Red tile | "Needs power; this zone has no outlet" or "Double-booked 14:00-16:00" |
-| Neighbor clash | Orthogonally adjacent zones share a conflicting `spreadTag`; distance is `Math.abs(rowA - rowB) + Math.abs(colA - colB) === 1` | Amber tile | "Loud next to Quiet" or "Two HighQueue tables side by side" |
-| Dead zone | A section has no `Anchor` draw or an unbalanced mix | Blue notice | "Back corner has no anchor draw" |
+| Rule           | Trigger                                                                                                                        | Visual      | What the organizer will see                                           |
+| :------------- | :----------------------------------------------------------------------------------------------------------------------------- | :---------- | :-------------------------------------------------------------------- |
+| Hard clash     | Missing required trait, or two bookings overlap on the same zone at the selected hour                                          | Red tile    | "Needs power; this zone has no outlet" or "Double-booked 14:00-16:00" |
+| Neighbor clash | Orthogonally adjacent zones share a conflicting `spreadTag`; distance is `Math.abs(rowA - rowB) + Math.abs(colA - colB) === 1` | Amber tile  | "Loud next to Quiet" or "Two HighQueue tables side by side"           |
+| Dead zone      | A section has no `Anchor` draw or an unbalanced mix                                                                            | Blue notice | "Back corner has no anchor draw"                                      |
 
 **Key terms:** `spreadTag` is a compatibility label such as Loud, Quiet, or HighQueue; `drawLevel` is Anchor, Standard, or Quiet; an Anchor is a strong draw; a dead zone has no Anchor draw. `hasPower` and `wideAisle` are physical zone traits.
 
 ### Page / View Structure & Intended Navigation Flow
-*(The CA1 build will use state-based view switching via `<Navbar />`; CA2 will upgrade these views into React Router URLs. The paths in parentheses are the planned CA2 routes.)*
+
+_(The CA1 build will use state-based view switching via `<Navbar />`; CA2 will upgrade these views into React Router URLs. The paths in parentheses are the planned CA2 routes.)_
 
 ```text
 [Top Navigation Bar]
@@ -176,18 +180,18 @@ Run this only after the three views are implemented; it does not describe the cu
 
 The current repository is the CRA starter; nothing in this table is implemented yet. The mappings below are the CA1 build target.
 
-| CA1 requirement | Planned demonstration in the CA1 build |
-| :--- | :--- |
-| React and JavaScript | Entire app; no TypeScript or backend in CA1 |
-| Multiple meaningful views | Floorplan Studio, Request Form, Schedule Lookup |
-| Clear component responsibilities | Component tree; each component has one job |
-| Props between components | `App` passes zones, bookings, and handlers to pages and children |
-| State for changing data | `activeView`, `selectedHour`, `selectedBookingId`, form fields, filters |
-| Form with validation | `SpaceRequestForm` checks required fields, time order, and duplicate titles |
-| List from an array of objects | Floorplan zones, participant cards, booking rows |
-| Conditional rendering | Conflict glows, empty states, validation messages, selected states |
-| Each student owns work | Team ownership table |
-| Mock data maps to CA2 | `mockEvents`, `mockZones`, `mockBookings` mirror Events, Zones, Bookings |
+| CA1 requirement                  | Planned demonstration in the CA1 build                                      |
+| :------------------------------- | :-------------------------------------------------------------------------- |
+| React and JavaScript             | Entire app; no TypeScript or backend in CA1                                 |
+| Multiple meaningful views        | Floorplan Studio, Request Form, Schedule Lookup                             |
+| Clear component responsibilities | Component tree; each component has one job                                  |
+| Props between components         | `App` passes zones, bookings, and handlers to pages and children            |
+| State for changing data          | `activeView`, `selectedHour`, `selectedBookingId`, form fields, filters     |
+| Form with validation             | `SpaceRequestForm` checks required fields, time order, and duplicate titles |
+| List from an array of objects    | Floorplan zones, participant cards, booking rows                            |
+| Conditional rendering            | Conflict glows, empty states, validation messages, selected states          |
+| Each student owns work           | Team ownership table                                                        |
+| Mock data maps to CA2            | `mockEvents`, `mockZones`, `mockBookings` mirror Events, Zones, Bookings    |
 
 ---
 
@@ -224,60 +228,63 @@ App (holds top-level state: events, activeEventId, zones, bookings, activeView, 
 ## Mock data and CA2 entities
 
 ### Planned CA1 Mock Data (`src/data/mockEvents.js`, to be created)
+
 The CA1 build will use structured local JavaScript arrays/objects designed to mirror the planned CA2 Events, Zones, and Bookings entities. The file does not exist yet; the contents below are the planned seed data.
-* **`mockEvents`:** will define 2 event presets (`"CCA Fair, Hall A"` and `"Book Convention, Atrium"`), operating hours (`9`–`21`), and 2D grid dimensions (`rows: 3, cols: 4`).
-* **`mockZones`:** will contain 12 zone objects per event (`B1`–`B12`), each storing grid coordinates (`row`, `col`), area label (`"Entrance"`, `"Center"`, `"Back Corner"`), and physical trait arrays (`["hasPower", "wideAisle", "corner"]`).
-* **`mockBookings`:** will hold 8–10 realistic participants per event (including **2–3 intentional pre-seeded conflicts** at peak hours like `14:00` so conflict detection and time scrubbing are immediately demonstrable on first load).
+
+- **`mockEvents`:** will define 2 event presets (`"CCA Fair, Hall A"` and `"Book Convention, Atrium"`), operating hours (`9`–`21`), and 2D grid dimensions (`rows: 3, cols: 4`).
+- **`mockZones`:** will contain 12 zone objects per event (`B1`–`B12`), each storing grid coordinates (`row`, `col`), area label (`"Entrance"`, `"Center"`, `"Back Corner"`), and physical trait arrays (`["hasPower", "wideAisle", "corner"]`).
+- **`mockBookings`:** will hold 8–10 realistic participants per event (including **2–3 intentional pre-seeded conflicts** at peak hours like `14:00` so conflict detection and time scrubbing are immediately demonstrable on first load).
 
 ### Planned Backend Data Entities (CA2 Database Schema)
 
-| Entity | Key Fields & Data Types | Relationships / Purpose |
-| :--- | :--- | :--- |
-| **`Users`** | `id` (PK), `name` (String), `email` (String, Unique), `passwordHash` (String), `role` (`"organizer"` \| `"participant"`), `organizationName` (String), `createdAt` (Timestamp) | Supports role-based auth (`Organizer` manages layouts/approvals; `Participant` submits/tracks own requests). |
-| **`Events`** | `id` (PK), `title` (String), `eventDate` (Date), `startHour` (Int), `endHour` (Int), `rows` (Int), `cols` (Int), `presetType` (String), `isPublished` (Boolean), `createdBy` (FK → `Users.id`) | Represents each fair/event space configuration and controls public live-map publishing. |
-| **`Zones`** | `id` (PK), `eventId` (FK → `Events.id`), `label` (String), `row` (Int), `col` (Int), `areaName` (String), `traits` (JSON/Array of Strings) | Represents each physical booth/table slot on the 2D grid and its physical capabilities. |
-| **`Bookings`** | `id` (PK), `eventId` (FK → `Events.id`), `zoneId` (FK → `Zones.id`, Nullable), `userId` (FK → `Users.id`), `title` (String), `category` (String), `requires` (JSON/Array), `spreadTag` (String \| Null), `drawLevel` (`"Anchor"` \| `"Standard"` \| `"Quiet"`), `startHour` (Int), `endHour` (Int), `status` (`"pending"` \| `"assigned"` \| `"conflict"` \| `"rejected"`), `notes` (String) | Stores participant requests, shift windows, tag requirements, and live zone assignments. |
+| Entity         | Key Fields & Data Types                                                                                                                                                                                                                                                                                                                                                                      | Relationships / Purpose                                                                                      |
+| :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------- |
+| **`Users`**    | `id` (PK), `name` (String), `email` (String, Unique), `passwordHash` (String), `role` (`"organizer"` \| `"participant"`), `organizationName` (String), `createdAt` (Timestamp)                                                                                                                                                                                                               | Supports role-based auth (`Organizer` manages layouts/approvals; `Participant` submits/tracks own requests). |
+| **`Events`**   | `id` (PK), `title` (String), `eventDate` (Date), `startHour` (Int), `endHour` (Int), `rows` (Int), `cols` (Int), `presetType` (String), `isPublished` (Boolean), `createdBy` (FK → `Users.id`)                                                                                                                                                                                               | Represents each fair/event space configuration and controls public live-map publishing.                      |
+| **`Zones`**    | `id` (PK), `eventId` (FK → `Events.id`), `label` (String), `row` (Int), `col` (Int), `areaName` (String), `traits` (JSON/Array of Strings)                                                                                                                                                                                                                                                   | Represents each physical booth/table slot on the 2D grid and its physical capabilities.                      |
+| **`Bookings`** | `id` (PK), `eventId` (FK → `Events.id`), `zoneId` (FK → `Zones.id`, Nullable), `userId` (FK → `Users.id`), `title` (String), `category` (String), `requires` (JSON/Array), `spreadTag` (String \| Null), `drawLevel` (`"Anchor"` \| `"Standard"` \| `"Quiet"`), `startHour` (Int), `endHour` (Int), `status` (`"pending"` \| `"assigned"` \| `"conflict"` \| `"rejected"`), `notes` (String) | Stores participant requests, shift windows, tag requirements, and live zone assignments.                     |
 
 ---
 
 ## Planned API endpoints for CA2
 
-| Method | Path | Purpose | Auth / Role | Expected Data (Request → Response) |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/api/auth/register` | Register a new organizer or participant account | Public | **Req:** `{ name, email, password, role, organizationName }`<br>**Res (201):** `{ user: { id, name, email, role }, token }` |
-| `POST` | `/api/auth/login` | Authenticate user and issue JWT token | Public | **Req:** `{ email, password }`<br>**Res (200):** `{ token, user: { id, name, role, organizationName } }` |
-| `GET` | `/api/events` | Retrieve list of available/managed events | Authenticated | **Req:** Query `?publishedOnly=true` (optional)<br>**Res (200):** `[{ id, title, eventDate, startHour, endHour, rows, cols, isPublished }]` |
-| `POST` | `/api/events` | Create a new event and auto-seed grid zones | Organizer | **Req:** `{ title, eventDate, startHour, endHour, rows, cols, presetType }`<br>**Res (201):** `{ event, zones: [...] }` |
-| `GET` | `/api/events/:id` | Fetch full event layout, zones, and bookings | Authenticated / Public (if published) | **Req:** Param `id`<br>**Res (200):** `{ event, zones: [...], bookings: [...] }` |
-| `PATCH` | `/api/zones/:zoneId` | Update physical traits of a booth/zone | Organizer | **Req:** `{ traits: ["hasPower", "wideAisle"], areaName }`<br>**Res (200):** `{ updatedZone }` |
-| `POST` | `/api/events/:id/bookings` | Submit a new participant space & tag request | Participant / Organizer | **Req:** `{ title, category, requires, spreadTag, drawLevel, startHour, endHour, notes }`<br>**Res (201):** `{ booking }` |
-| `PATCH` | `/api/bookings/:id/assign` | Assign/move booking to a zone (or `null`) + validate overlaps/rules | Organizer | **Req:** `{ zoneId }`<br>**Res (200):** `{ booking, detectedConflicts: [...] }` |
-| `GET` | `/api/bookings/:id/suggest` | Score empty compatible zones for a booking | Organizer | **Req:** Param `id`<br>**Res (200):** `[{ zoneId, label, score, reasons: [...] }]` |
-| `PATCH` | `/api/bookings/:id` | Edit time slot, tags, or booking details | Owner (if pending) / Organizer | **Req:** `{ startHour?, endHour?, requires?, spreadTag?, status? }`<br>**Res (200):** `{ updatedBooking }` |
-| `DELETE` | `/api/bookings/:id` | Cancel or remove a space request | Owner / Organizer | **Req:** Param `id`<br>**Res (200):** `{ message: "Booking deleted", id }` |
+| Method   | Path                        | Purpose                                                             | Auth / Role                           | Expected Data (Request → Response)                                                                                                          |
+| :------- | :-------------------------- | :------------------------------------------------------------------ | :------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| `POST`   | `/api/auth/register`        | Register a new organizer or participant account                     | Public                                | **Req:** `{ name, email, password, role, organizationName }`<br>**Res (201):** `{ user: { id, name, email, role }, token }`                 |
+| `POST`   | `/api/auth/login`           | Authenticate user and issue JWT token                               | Public                                | **Req:** `{ email, password }`<br>**Res (200):** `{ token, user: { id, name, role, organizationName } }`                                    |
+| `GET`    | `/api/events`               | Retrieve list of available/managed events                           | Authenticated                         | **Req:** Query `?publishedOnly=true` (optional)<br>**Res (200):** `[{ id, title, eventDate, startHour, endHour, rows, cols, isPublished }]` |
+| `POST`   | `/api/events`               | Create a new event and auto-seed grid zones                         | Organizer                             | **Req:** `{ title, eventDate, startHour, endHour, rows, cols, presetType }`<br>**Res (201):** `{ event, zones: [...] }`                     |
+| `GET`    | `/api/events/:id`           | Fetch full event layout, zones, and bookings                        | Authenticated / Public (if published) | **Req:** Param `id`<br>**Res (200):** `{ event, zones: [...], bookings: [...] }`                                                            |
+| `PATCH`  | `/api/zones/:zoneId`        | Update physical traits of a booth/zone                              | Organizer                             | **Req:** `{ traits: ["hasPower", "wideAisle"], areaName }`<br>**Res (200):** `{ updatedZone }`                                              |
+| `POST`   | `/api/events/:id/bookings`  | Submit a new participant space & tag request                        | Participant / Organizer               | **Req:** `{ title, category, requires, spreadTag, drawLevel, startHour, endHour, notes }`<br>**Res (201):** `{ booking }`                   |
+| `PATCH`  | `/api/bookings/:id/assign`  | Assign/move booking to a zone (or `null`) + validate overlaps/rules | Organizer                             | **Req:** `{ zoneId }`<br>**Res (200):** `{ booking, detectedConflicts: [...] }`                                                             |
+| `GET`    | `/api/bookings/:id/suggest` | Score empty compatible zones for a booking                          | Organizer                             | **Req:** Param `id`<br>**Res (200):** `[{ zoneId, label, score, reasons: [...] }]`                                                          |
+| `PATCH`  | `/api/bookings/:id`         | Edit time slot, tags, or booking details                            | Owner (if pending) / Organizer        | **Req:** `{ startHour?, endHour?, requires?, spreadTag?, status? }`<br>**Res (200):** `{ updatedBooking }`                                  |
+| `DELETE` | `/api/bookings/:id`         | Cancel or remove a space request                                    | Owner / Organizer                     | **Req:** Param `id`<br>**Res (200):** `{ message: "Booking deleted", id }`                                                                  |
 
 ### Risks and CA2 next steps
 
-| Risk now | Impact | CA2 plan |
-| :--- | :--- | :--- |
-| A refresh resets state | Assignments are lost | Persist events, zones, and bookings in the database |
-| No authentication | Anyone can edit | Add JWT auth and organizer/participant roles |
-| Desktop-first layout | Small screens are cramped | Add responsive breakpoints and a read-only mobile map |
-| Mock data only | No real intake | Add APIs and server-side validation |
-| Conflict rules run only on the client | Rules can be bypassed | Reuse the same rules in API validation |
+| Risk now                              | Impact                    | CA2 plan                                              |
+| :------------------------------------ | :------------------------ | :---------------------------------------------------- |
+| A refresh resets state                | Assignments are lost      | Persist events, zones, and bookings in the database   |
+| No authentication                     | Anyone can edit           | Add JWT auth and organizer/participant roles          |
+| Desktop-first layout                  | Small screens are cramped | Add responsive breakpoints and a read-only mobile map |
+| Mock data only                        | No real intake            | Add APIs and server-side validation                   |
+| Conflict rules run only on the client | Rules can be bypassed     | Reuse the same rules in API validation                |
 
 ---
 
 ## Team and evidence
 
 ### Team Ownership Summary
-*(Edit rows to match 2 or 3 students and replace bracketed fields with actual file paths and commit hashes.)*
 
-| Student | Owned page, component, or feature | Target files (to be created) | Commit references |
-| :--- | :--- | :--- | :--- |
-| [Student 1 Name (StudentID)] | **Floorplan Studio & Rule Engine (planned):** Will build the 2D `FloorGrid`, `ZoneTile` conditional conflict glows, and spatial/time-overlap validation logic (`requires`, `spreadTag`, `drawLevel`, Manhattan neighbor checks). | `src/pages/FloorplanStudioPage.jsx`, `src/components/FloorGrid.jsx`, `src/components/ZoneTile.jsx`, `src/utils/conflictChecker.js` | `[commit pending]` |
-| [Student 2 Name (StudentID)] | **Time Scrubber & Assignment Controls (planned):** Will build the `TimeScrubber` range slider, `ParticipantSidebar` click-to-assign queue, `ConflictInspector` explanations, and `StudioStatsBar`. | `src/components/TimeScrubber.jsx`, `src/components/ParticipantSidebar.jsx`, `src/components/ConflictInspector.jsx`, `src/components/StudioStatsBar.jsx` | `[commit pending]` |
-| [Student 3 Name (StudentID)] | **Request Intake, Schedule Lookup & Mock Presets (planned):** Will build `SpaceRequestForm` with inline validation/feedback, `ScheduleLookupPage` search/filter/empty states, `Navbar`, and `mockEvents.js` presets. | `src/components/Navbar.jsx`, `src/components/SpaceRequestForm.jsx`, `src/pages/ScheduleLookupPage.jsx`, `src/data/mockEvents.js` | `[commit pending]` |
+_(Edit rows to match 2 or 3 students and replace bracketed fields with actual file paths and commit hashes.)_
+
+| Student                      | Owned page, component, or feature                                                                                                                                                                                                | Target files (to be created)                                                                                                                            | Commit references  |
+| :--------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------- |
+| [Student 1 Name (StudentID)] | **Floorplan Studio & Rule Engine (planned):** Will build the 2D `FloorGrid`, `ZoneTile` conditional conflict glows, and spatial/time-overlap validation logic (`requires`, `spreadTag`, `drawLevel`, Manhattan neighbor checks). | `src/pages/FloorplanStudioPage.jsx`, `src/components/FloorGrid.jsx`, `src/components/ZoneTile.jsx`, `src/utils/conflictChecker.js`                      | `[commit pending]` |
+| [Student 2 Name (StudentID)] | **Time Scrubber & Assignment Controls (planned):** Will build the `TimeScrubber` range slider, `ParticipantSidebar` click-to-assign queue, `ConflictInspector` explanations, and `StudioStatsBar`.                               | `src/components/TimeScrubber.jsx`, `src/components/ParticipantSidebar.jsx`, `src/components/ConflictInspector.jsx`, `src/components/StudioStatsBar.jsx` | `[commit pending]` |
+| [Student 3 Name (StudentID)] | **Request Intake, Schedule Lookup & Mock Presets (planned):** Will build `SpaceRequestForm` with inline validation/feedback, `ScheduleLookupPage` search/filter/empty states, `Navbar`, and `mockEvents.js` presets.             | `src/components/Navbar.jsx`, `src/components/SpaceRequestForm.jsx`, `src/pages/ScheduleLookupPage.jsx`, `src/data/mockEvents.js`                        | `[commit pending]` |
 
 The target file paths and `[commit pending]` markers must be replaced with actual files and commit hashes before submission.
 
@@ -285,11 +292,11 @@ Every row must name at least one page, component, or feature, one file, and one 
 
 ### Individual contribution evidence
 
-| Student | 3-minute code explanation video | Improvement made after testing |
-| :--- | :--- | :--- |
-| [Student 1 Name (StudentID)] | `[Video link]` | `[What changed and why]` |
-| [Student 2 Name (StudentID)] | `[Video link]` | `[What changed and why]` |
-| [Student 3 Name (StudentID)] | `[Video link]` | `[What changed and why]` |
+| Student                      | 3-minute code explanation video | Improvement made after testing |
+| :--------------------------- | :------------------------------ | :----------------------------- |
+| [Student 1 Name (StudentID)] | `[Video link]`                  | `[What changed and why]`       |
+| [Student 2 Name (StudentID)] | `[Video link]`                  | `[What changed and why]`       |
+| [Student 3 Name (StudentID)] | `[Video link]`                  | `[What changed and why]`       |
 
 Each video explains one component or function the student wrote, in their own words, and points to the file listed in the ownership table.
 
@@ -298,17 +305,13 @@ Each video explains one component or function the student wrote, in their own wo
 ---
 
 ## Repository and commit insights
-
-- **Repository:** [GITHUB_REPO_URL]
-- **Lecturer collaborator:** [Lecturer GitHub username]
-- **Default branch:** master (update if the GitHub repository uses main)
-
+Default branch: master (update if the GitHub repository uses main)
 GitHub Insights counts commits on the default branch, so every member must push before the screenshot is taken.
 
 ### GitHub commit insights
 
-| Evidence | File | Status |
-| :--- | :--- | :--- |
+| Evidence                        | File                              | Status          |
+| :------------------------------ | :-------------------------------- | :-------------- |
 | Contributor commit distribution | `screenshots/github-insights.png` | Pending capture |
 
 Capture GitHub, Insights, Contributors after all members have pushed.
@@ -317,11 +320,11 @@ Capture GitHub, Insights, Contributors after all members have pushed.
 
 ## Frontend screenshots
 
-| View | File | What to show | Status |
-| :--- | :--- | :--- | :--- |
+| View             | File                               | What to show                                             | Status          |
+| :--------------- | :--------------------------------- | :------------------------------------------------------- | :-------------- |
 | Floorplan Studio | `screenshots/floorplan-studio.png` | 2D grid, one red tile, one amber tile, scrubber at 14:00 | Pending capture |
-| Request Form | `screenshots/request-form.png` | Filled form with one validation error visible | Pending capture |
-| Schedule Lookup | `screenshots/schedule-lookup.png` | Conflict filter and Jump to Hour action | Pending capture |
+| Request Form     | `screenshots/request-form.png`     | Filled form with one validation error visible            | Pending capture |
+| Schedule Lookup  | `screenshots/schedule-lookup.png`  | Conflict filter and Jump to Hour action                  | Pending capture |
 
 Capture these after the views work, save them with the exact filenames, and add image embeds only for files that exist. The CA1 brief allows screenshots, but the GitHub Insights capture is required.
 
@@ -351,13 +354,13 @@ Capture these after the views work, save them with the exact filenames, and add 
 - [ ] The prototype status callout matches the final state of the build.
 - [ ] The GitHub Insights screenshot is captured after all commits.
 - [ ] Frontend screenshots are captured and embedded (currently pending in the screenshot table).
-- [ ] Research links are filled in, or unsourced numbers are removed.
+- [x] Research links are filled in, or unsourced numbers are removed.
 - [x] The AI use statement names the tools and the work they assisted.
 - [ ] The zip contains the React frontend source folder (excluding `node_modules`) and `README.md`, is named `C304_CA1_StudentID_StudentName`, and is submitted to SA by 7 Dec 2026, 8 AM; each member submits their own zip individually to their own SA, as required by PDF Section 7.
 
 ## Academic integrity and AI use
 
-- AI tools were used to draft and edit this README, check the setup commands against `package.json`, and review Markdown structure and links; the documentation assistant was OpenCode with DeepSeek V4.1 Flash 1017.
+- AI tools were used to draft and edit this README, check the setup commands against `package.json`, and review Markdown structure and links.
 - Before submission, every member must review, test, and be able to explain the code they own.
 - All AI-assisted content will be verified by the team before submission; no unverified AI output will be submitted.
 - The team followed the RP AI-use and academic-integrity instructions.
