@@ -33,25 +33,43 @@
 ## Setup and run
 
 ### Prerequisites
-* **Node.js** (v18 or higher recommended)
-* **npm** (comes with Node.js)
+* **Node.js** 18 or newer
+* **npm** 9 or newer (bundled with Node.js)
 
 ### Local Development Setup
 ```bash
-# 1. Clone the repository
-git clone [INSERT_YOUR_GITHUB_REPO_URL]
-
-# 2. Navigate into the project directory
-cd [project-folder-name]
-
-# 3. Install dependencies
+git clone [GITHUB_REPO_URL]
+cd plottwist
 npm install
-
-# 4. Start the React development server
-npm run dev
-# (Note: Use `npm start` if scaffolded with Create React App instead of Vite)
+npm start
 ```
-Open the local URL shown in your terminal (typically `http://localhost:5173` or `http://localhost:3000`) in a desktop browser.
+
+* `npm start` runs the Create React App development server at `http://localhost:3000`.
+* The app is desktop-first. Use a browser window at least 1280 px wide so the full floorplan stays readable.
+* `npm test` runs Jest and React Testing Library in watch mode.
+* `npm run build` creates an optimized production build.
+
+### Available scripts
+
+| Command | What it does |
+| :--- | :--- |
+| `npm start` | Start the development server with hot reload. |
+| `npm test` | Run the Jest and React Testing Library suite. |
+| `npm run build` | Create an optimized production build in `build/`. |
+| `npm run eject` | Copy CRA configuration into the project. Do not run this for CA1. |
+
+### Target project structure
+
+```text
+src/
+├── App.js                 # top-level state and view switching
+├── components/            # Navbar, TimeScrubber, FloorGrid, ZoneTile, ...
+├── pages/                 # FloorplanStudioPage, RequestFormPage, ScheduleLookupPage
+├── data/mockEvents.js     # event presets, zones, bookings
+└── utils/conflictChecker.js
+```
+
+These paths are the target layout for the CA1 build; check the repository before assuming a file exists.
 
 ---
 
@@ -73,13 +91,23 @@ Organizers of school CCA fairs, open houses, pop-up markets, book conventions, a
 * **Pricing Barrier:** Commercial floorplan platforms such as `ExpoFP` ($149–$599/mo or $990–$2,100/event), `Map D` ($1,250–$2,499/event), `Cvent Social Tables` ($150/mo Pro), and `Skedda` ($99–$349/mo) are priced out for student clubs and small community events—and still lack combined **hourly shift scrubbing + configurable neighbor-compatibility rules**.
 * **Local Relevance:** Singapore exhibition and school carnival guides highlight frequent setup-day electrical surprises (40–60% unplanned utility issues), narrow-aisle crowd bottlenecks at pop-up/art book fairs, and manual site walkthroughs to track power drops and noise conflicts.
 
-### Target Users
-1. **Primary Users — Event & Logistics Organizers (CCA ICs, Student Council, Pop-up/Fair Coordinators):** Responsible for laying out physical spaces, reviewing club/vendor needs, preventing conflicts, and managing shift handovers.
-2. **Secondary Users — Participating Clubs, Vendors, Authors, or Student Teams:** Responsible for submitting space/utility requirements, preferred time slots, and checking their confirmed spot.
+### Research sources
 
-### Core User Needs
-* **Organizers need** a visual 2D workspace that **automatically highlights spatial, utility, neighbor, and time-overlap clashes** before setup day—and works across different event types (e.g., CCA fairs vs. book conventions) using configurable requirement tags rather than hardcoded checks.
-* **Participants need** a structured intake form to state clear setup requirements (`Needs Power`, `Wide Aisle`, `Spread/Keep-Apart Tag`, `Time Window`) and clear visibility into their assigned slot instead of chasing coordinators in group chats.
+| Claim | Source | Link |
+| :--- | :--- | :--- |
+| 44.6% of small organizers still rely on spreadsheets and email | IMARC, Oct 2026 | `[Add link]` |
+| 81% of planners use 2-5 disconnected tools | `[Add source]` | `[Add link]` |
+| 40-60% of Singapore exhibitors report utility surprises | `[Add source]` | `[Add link]` |
+| ExpoFP, Map D, Social Tables, and Skedda pricing | Vendor pricing pages | `[Add links]` |
+
+If the team cannot supply a URL for a number, remove the number and keep the qualitative claim. Do not invent a citation.
+
+### Target users and needs
+
+| User | Responsibilities | Needs | Where the app helps |
+| :--- | :--- | :--- | :--- |
+| Primary: organizer (CCA IC, student council, fair coordinator) | Lays out zones, reviews requests, resolves clashes, manages shift handover | A live 2D map, clear conflict reasons, hourly scrubbing, one source of truth | Floorplan Studio, Conflict Inspector, Schedule Lookup |
+| Secondary: participant (club, vendor, author, student team) | Submits space and utility needs, checks the assigned slot | A validated intake form, a clear confirmation, a way to find the map at the right hour | Request Form, Schedule Lookup, Jump to Hour |
 
 ### Why a Web App Is Suitable
 A desktop-first React + Node.js web application replaces scattered messages and static spreadsheets with a single live source of truth—enabling interactive 2D grid rendering, instant rule validation, hourly time scrubbing, and (in CA2) multi-user role-based intake, persistent storage, and shareable live read-only links.
@@ -89,16 +117,24 @@ A desktop-first React + Node.js web application replaces scattered messages and 
 ## Features and views
 
 ### Key CA1 Features
-* **Multi-Preset Event Switcher:** Instantly switch between realistic event datasets (`CCA Fair — Hall A` and `Book Convention — Atrium`) to demonstrate configurable zone traits and participant tags.
-* **Interactive 2D CSS-Grid Floorplan:** Displays physical zones (`row`, `col`), space traits (`⚡ Power`, `↔ Wide Aisle`, `📐 Corner`), and currently assigned participants at the selected hour.
-* **Smart 3-Rule Conflict Glow Engine:**
-  * **Red Alert (Hard Clash):** Double-booked time overlap on the same zone *or* missing required physical zone trait (e.g., participant requires `hasPower` on a plug-free booth).
-  * **Amber Warning (Neighbor Clash):** Two adjacent orthogonal zones (`|rowA - rowB| + |colA - colB| === 1`) share a conflicting `spreadTag` (e.g., `Loud` next to `Quiet`, two `HighQueue` booths touching, or duplicate `SameGenre`).
-  * **Blue Notice (Dead-Zone / Balance Alert):** Flags sections lacking an `Anchor` draw or balanced energy mix.
-* **Day Time-Scrubber Slider (`09:00 → 21:00`):** Scrub across event hours to dynamically animate booth occupancies, shift transitions, and time-specific conflicts.
-* **Click-to-Place & Spot Compatibility Helper:** Select any pending or placed participant card and click a zone to assign/move it, with optional highlighting of conflict-free compatible zones.
-* **Validated Participant Space Request Form:** Controlled React form with inline error validation (empty fields, `endHour <= startHour`, duplicate titles) and live feedback banners that add new bookings directly into application state.
-* **Searchable Schedule & Conflict Lookup View:** Filter bookings by status (`All`, `Assigned`, `Unassigned`, `Conflicts`), tag, or search text, with handled empty states and `"Jump to Hour on Map"` navigation.
+
+| Feature | What the user does | What the app shows |
+| :--- | :--- | :--- |
+| Multi-preset switcher | Switches between CCA Fair and Book Convention | Different zones, traits, and bookings |
+| 2D CSS-grid floorplan | Scans zones and clicks a participant or a zone | Traits, current assignments, conflict glow |
+| Rule engine | Places or moves a participant | Red, amber, or blue reason for each flag |
+| Time scrubber | Drags from 09:00 to 21:00 | Occupancy and overlaps at the selected hour |
+| Click-to-place | Selects a participant, then a zone | Assign, move, or unassign |
+| Request form | Enters details, tags, and a time window | Inline errors, success banner, new booking |
+| Schedule lookup | Searches, filters, and jumps to an hour | Status, empty state, map jump |
+
+### Conflict rules
+
+| Rule | Trigger | Visual | What the organizer sees |
+| :--- | :--- | :--- | :--- |
+| Hard clash | Missing required trait, or two bookings overlap on the same zone at the selected hour | Red tile | "Needs power; this zone has no outlet" or "Double-booked 14:00-16:00" |
+| Neighbor clash | Orthogonally adjacent zones share a conflicting `spreadTag`; distance is `Math.abs(rowA - rowB) + Math.abs(colA - colB) === 1` | Amber tile | "Loud next to Quiet" or "Two HighQueue tables side by side" |
+| Dead zone | A section has no `Anchor` draw or an unbalanced mix | Blue notice | "Back corner has no anchor draw" |
 
 ### Page / View Structure & Intended Navigation Flow
 *(CA1 uses state-based view switching via `<Navbar />`; CA2 will upgrade these views into React Router URLs.)*
@@ -121,6 +157,30 @@ A desktop-first React + Node.js web application replaces scattered messages and 
        ├── Empty / No-Result State Handling
        └── Quick Action: "Jump to Hour on Map" (navigates back to View 1 at booking.startHour)
 ```
+
+### Suggested demo path
+
+1. Open Floorplan Studio and switch from CCA Fair to Book Convention. Point out the trait icons.
+2. Select a participant that requires power and place it on a zone without `hasPower`. Show the red reason.
+3. Place two incompatible `spreadTag` participants in adjacent zones. Show the amber reason.
+4. Scrub to 14:00. Show the seeded double-booking.
+5. Submit a request with `endHour <= startHour`. Show the inline error, fix it, and submit.
+6. Open Schedule, filter to Conflicts, and use Jump to Hour.
+
+### CA1 requirements coverage
+
+| CA1 requirement | Where it is demonstrated |
+| :--- | :--- |
+| React and JavaScript | Entire app; no TypeScript or backend in CA1 |
+| Multiple meaningful views | Floorplan Studio, Request Form, Schedule Lookup |
+| Clear component responsibilities | Component tree; each component has one job |
+| Props between components | `App` passes zones, bookings, and handlers to pages and children |
+| State for changing data | `activeView`, `selectedHour`, `selectedBookingId`, form fields, filters |
+| Form with validation | `SpaceRequestForm` checks required fields, time order, and duplicate titles |
+| List from an array of objects | Floorplan zones, participant cards, booking rows |
+| Conditional rendering | Conflict glows, empty states, validation messages, selected states |
+| Each student owns work | Team ownership table |
+| Mock data maps to CA2 | `mockEvents`, `mockZones`, `mockBookings` mirror Events, Zones, Bookings |
 
 ---
 
