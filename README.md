@@ -265,9 +265,9 @@ CA1 uses structured local JavaScript arrays/objects designed to mirror the exact
 
 | Student | Owned page, component, or feature | Key files | Commit references |
 | :--- | :--- | :--- | :--- |
-| **[Student 1 Name (`StudentID`)]** | **Floorplan Studio & Rule Engine:** Built 2D `FloorGrid`, `ZoneTile` conditional conflict glows, and spatial/time-overlap validation logic (`requires`, `spreadTag`, `drawLevel`, Manhattan neighbor checks). | `src/components/FloorGrid.jsx`, `src/components/ZoneTile.jsx`, `src/utils/conflictChecker.js` | `[commit pending]` |
-| **[Student 2 Name (`StudentID`)]** | **Time Scrubber & Assignment Controls:** Built `TimeScrubber` range slider, `ParticipantSidebar` click-to-assign queue, `ConflictInspector` explanations, and `StudioStatsBar`. | `src/components/TimeScrubber.jsx`, `src/components/ParticipantSidebar.jsx`, `src/components/ConflictInspector.jsx` | `[commit pending]` |
-| **[Student 3 Name (`StudentID`)]** | **Request Intake, Schedule Lookup & Mock Presets:** Built `SpaceRequestForm` with inline validation/feedback, `ScheduleLookupPage` search/filter/empty states, `Navbar`, and `mockEvents.js` presets. | `src/components/SpaceRequestForm.jsx`, `src/pages/ScheduleLookupPage.jsx`, `src/data/mockEvents.js` | `[commit pending]` |
+| **[Student 1 Name (`StudentID`)]** | **Floorplan Studio & Rule Engine (planned):** Will build the 2D `FloorGrid`, `ZoneTile` conditional conflict glows, and spatial/time-overlap validation logic (`requires`, `spreadTag`, `drawLevel`, Manhattan neighbor checks). | `src/components/FloorGrid.jsx`, `src/components/ZoneTile.jsx`, `src/utils/conflictChecker.js` | `[commit pending]` |
+| **[Student 2 Name (`StudentID`)]** | **Time Scrubber & Assignment Controls (planned):** Will build the `TimeScrubber` range slider, `ParticipantSidebar` click-to-assign queue, `ConflictInspector` explanations, and `StudioStatsBar`. | `src/components/TimeScrubber.jsx`, `src/components/ParticipantSidebar.jsx`, `src/components/ConflictInspector.jsx` | `[commit pending]` |
+| **[Student 3 Name (`StudentID`)]** | **Request Intake, Schedule Lookup & Mock Presets (planned):** Will build `SpaceRequestForm` with inline validation/feedback, `ScheduleLookupPage` search/filter/empty states, `Navbar`, and `mockEvents.js` presets. | `src/components/SpaceRequestForm.jsx`, `src/pages/ScheduleLookupPage.jsx`, `src/data/mockEvents.js` | `[commit pending]` |
 
 Every row must name at least one page, component, or feature, one file, and one commit or `[commit pending]`.
 
@@ -275,9 +275,9 @@ Every row must name at least one page, component, or feature, one file, and one 
 
 | Student | 3-minute code explanation video | Improvement made after testing |
 | :--- | :--- | :--- |
-| `[Student 1 Name (StudentID)]` | `[Video link]` | After testing, users saw red/amber tile borders but didn't know which rule failed, so I added explicit trait icons (`⚡`, `↔`) and conflict reason badges inside `ZoneTile.jsx`. |
-| `[Student 2 Name (StudentID)]` | `[Video link]` | Added a "Highlight Compatible Spots" helper and instant unassigned counter after testers struggled to spot plug-equipped empty booths during busy hours. |
-| `[Student 3 Name (StudentID)]` | `[Video link]` | Added a "Jump to Hour on Map" button inside `ScheduleLookupPage` and preset switching after feedback showed users wanted to test quiet book-convention rules separately from CCA fair rules. |
+| `[Student 1 Name (StudentID)]` | `[Video link]` | `[What changed and why]` |
+| `[Student 2 Name (StudentID)]` | `[Video link]` | `[What changed and why]` |
+| `[Student 3 Name (StudentID)]` | `[Video link]` | `[What changed and why]` |
 
 Each video explains one component or function the student wrote, in their own words, and points to the file listed in the ownership table.
 
@@ -325,8 +325,8 @@ Capture these after the views work, save them with the exact filenames, and add 
 - [ ] Red, amber, and blue conflict states appear with a text reason.
 - [ ] The request form rejects empty fields, `endHour <= startHour`, and duplicate titles.
 - [ ] Schedule search, status filter, empty state, and Jump to Hour work.
-- [ ] `npm test -- --watchAll=false` passes.
-- [ ] `npm run build` succeeds.
+- [x] `npm test -- --watchAll=false` passes.
+- [x] `npm run build` succeeds.
 
 ### Evidence and submission
 
@@ -336,10 +336,10 @@ Capture these after the views work, save them with the exact filenames, and add 
 - [ ] The repository URL is filled in and the lecturer is a collaborator.
 - [ ] The prototype status callout matches the final state of the build.
 - [ ] The GitHub Insights screenshot is captured after all commits.
-- [ ] Frontend screenshots are captured and embedded, or clearly marked pending.
+- [x] Frontend screenshots are captured and embedded, or clearly marked pending.
 - [ ] Research links are filled in, or unsourced numbers are removed.
-- [ ] The AI use statement names the tools and the work they assisted.
-- [ ] The zip is named `C304_CA1_StudentID_StudentName`, excludes `node_modules`, and is submitted to SA by 7 Dec 2026, 8 AM.
+- [x] The AI use statement names the tools and the work they assisted.
+- [ ] The zip is named `C304_CA1_StudentID_StudentName`, excludes `node_modules`, and is submitted to SA by 7 Dec 2026, 8 AM; each member submits their own zip individually to their own SA, as required by PDF Section 7.
 
 ## Academic integrity and AI use
 
