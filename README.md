@@ -1,70 +1,242 @@
-# Getting Started with Create React App
+# PlotTwist
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**A 2D floorplan, tag-rule, and shift allocator for CCA fairs, open houses, and pop-up markets.**
 
-## Available Scripts
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black&style=flat-square)](https://react.dev/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?logo=javascript&logoColor=black&style=flat-square)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Create React App](https://img.shields.io/badge/Create%20React%20App-5.0.1-09D3AC?logo=createreactapp&logoColor=white&style=flat-square)](https://create-react-app.dev/)
+[![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-5FA04E?logo=nodedotjs&logoColor=white&style=flat-square)](https://nodejs.org/)
+[![C304](https://img.shields.io/badge/C304-Cloud%20App%20Development-0B3D91?style=flat-square)](#setup-and-run)
+[![CA1](https://img.shields.io/badge/CA1-Frontend%20Prototype-2F6F4E?style=flat-square)](#ca1-submission-checklist)
+[![Academic use](https://img.shields.io/badge/License-Academic%20use-6B7280?style=flat-square)](#academic-integrity-and-ai-use)
 
-In the project directory, you can run:
+**C304 Cloud App Development** · CA1 Frontend Solution Proposal and Prototype · AY2026 Semester 2
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+> **Prototype status:** CA1 frontend build in progress. The [submission checklist](#ca1-submission-checklist) records what is done; do not treat planned items as finished.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Contents
 
-### `npm test`
+- [Setup and run](#setup-and-run)
+- [Problem and users](#problem-and-users)
+- [Features and views](#features-and-views)
+- [Component tree](#component-tree)
+- [Mock data and CA2 entities](#mock-data-and-ca2-entities)
+- [Planned API endpoints for CA2](#planned-api-endpoints-for-ca2)
+- [Team and evidence](#team-and-evidence)
+- [Repository and commit insights](#repository-and-commit-insights)
+- [Frontend screenshots](#frontend-screenshots)
+- [CA1 submission checklist](#ca1-submission-checklist)
+- [Academic integrity and AI use](#academic-integrity-and-ai-use)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Setup and run
 
-### `npm run build`
+### Prerequisites
+* **Node.js** (v18 or higher recommended)
+* **npm** (comes with Node.js)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Local Development Setup
+```bash
+# 1. Clone the repository
+git clone [INSERT_YOUR_GITHUB_REPO_URL]
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# 2. Navigate into the project directory
+cd [project-folder-name]
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# 3. Install dependencies
+npm install
 
-### `npm run eject`
+# 4. Start the React development server
+npm run dev
+# (Note: Use `npm start` if scaffolded with Create React App instead of Vite)
+```
+Open the local URL shown in your terminal (typically `http://localhost:5173` or `http://localhost:3000`) in a desktop browser.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Problem and users
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### C304 Broad Domain
+* **Primary Domain:** Event, activity, or participation coordination
+* **Supporting Alignment:** Resource, inventory, or facility tracking; Small business, club, or organization workflow support
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Problem Statement
+Organizers of school CCA fairs, open houses, pop-up markets, book conventions, and shared lab showcases still allocate physical spaces using **blind 1D spreadsheets (`Booths_v4.xlsx`), static PDF/MS Paint maps, and scattered WhatsApp/Telegram messages**. Because spreadsheets treat physical booths as isolated text rows and static maps cannot track changing shift schedules, organizers repeatedly suffer from:
+1. **Unseen Neighbor Clashes:** Incompatible booths (e.g., loud live performances next to quiet counselling/demo booths, competing identical genres side-by-side, or high-queue signing tables choking narrow aisles) only discovered on setup morning.
+2. **Utility & Space Mismatches:** Teams bringing high-power equipment or large queues are accidentally placed at spots lacking power outlets or wide-aisle clearance.
+3. **Shift-Rotation & Double-Booking Chaos:** When clubs or speakers share booths across morning/afternoon time slots, manual schedule edits leave different sub-teams following outdated PDF versions.
+4. **Dead-Zone Imbalances:** Back corners or end rows receive zero anchor attractions, causing uneven foot traffic.
 
-## Learn More
+### Real-World Research Context
+* **Tool Gap:** Small-and-medium organizers (44.6% of the event sector, IMARC Oct 2026) still rely heavily on spreadsheets and email, while 81% of planners juggle 2–5 disconnected tools that drift out of sync by event day.
+* **Pricing Barrier:** Commercial floorplan platforms such as `ExpoFP` ($149–$599/mo or $990–$2,100/event), `Map D` ($1,250–$2,499/event), `Cvent Social Tables` ($150/mo Pro), and `Skedda` ($99–$349/mo) are priced out for student clubs and small community events—and still lack combined **hourly shift scrubbing + configurable neighbor-compatibility rules**.
+* **Local Relevance:** Singapore exhibition and school carnival guides highlight frequent setup-day electrical surprises (40–60% unplanned utility issues), narrow-aisle crowd bottlenecks at pop-up/art book fairs, and manual site walkthroughs to track power drops and noise conflicts.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Target Users
+1. **Primary Users — Event & Logistics Organizers (CCA ICs, Student Council, Pop-up/Fair Coordinators):** Responsible for laying out physical spaces, reviewing club/vendor needs, preventing conflicts, and managing shift handovers.
+2. **Secondary Users — Participating Clubs, Vendors, Authors, or Student Teams:** Responsible for submitting space/utility requirements, preferred time slots, and checking their confirmed spot.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Core User Needs
+* **Organizers need** a visual 2D workspace that **automatically highlights spatial, utility, neighbor, and time-overlap clashes** before setup day—and works across different event types (e.g., CCA fairs vs. book conventions) using configurable requirement tags rather than hardcoded checks.
+* **Participants need** a structured intake form to state clear setup requirements (`Needs Power`, `Wide Aisle`, `Spread/Keep-Apart Tag`, `Time Window`) and clear visibility into their assigned slot instead of chasing coordinators in group chats.
 
-### Code Splitting
+### Why a Web App Is Suitable
+A desktop-first React + Node.js web application replaces scattered messages and static spreadsheets with a single live source of truth—enabling interactive 2D grid rendering, instant rule validation, hourly time scrubbing, and (in CA2) multi-user role-based intake, persistent storage, and shareable live read-only links.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## Features and views
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Key CA1 Features
+* **Multi-Preset Event Switcher:** Instantly switch between realistic event datasets (`CCA Fair — Hall A` and `Book Convention — Atrium`) to demonstrate configurable zone traits and participant tags.
+* **Interactive 2D CSS-Grid Floorplan:** Displays physical zones (`row`, `col`), space traits (`⚡ Power`, `↔ Wide Aisle`, `📐 Corner`), and currently assigned participants at the selected hour.
+* **Smart 3-Rule Conflict Glow Engine:**
+  * **Red Alert (Hard Clash):** Double-booked time overlap on the same zone *or* missing required physical zone trait (e.g., participant requires `hasPower` on a plug-free booth).
+  * **Amber Warning (Neighbor Clash):** Two adjacent orthogonal zones (`|rowA - rowB| + |colA - colB| === 1`) share a conflicting `spreadTag` (e.g., `Loud` next to `Quiet`, two `HighQueue` booths touching, or duplicate `SameGenre`).
+  * **Blue Notice (Dead-Zone / Balance Alert):** Flags sections lacking an `Anchor` draw or balanced energy mix.
+* **Day Time-Scrubber Slider (`09:00 → 21:00`):** Scrub across event hours to dynamically animate booth occupancies, shift transitions, and time-specific conflicts.
+* **Click-to-Place & Spot Compatibility Helper:** Select any pending or placed participant card and click a zone to assign/move it, with optional highlighting of conflict-free compatible zones.
+* **Validated Participant Space Request Form:** Controlled React form with inline error validation (empty fields, `endHour <= startHour`, duplicate titles) and live feedback banners that add new bookings directly into application state.
+* **Searchable Schedule & Conflict Lookup View:** Filter bookings by status (`All`, `Assigned`, `Unassigned`, `Conflicts`), tag, or search text, with handled empty states and `"Jump to Hour on Map"` navigation.
 
-### Making a Progressive Web App
+### Page / View Structure & Intended Navigation Flow
+*(CA1 uses state-based view switching via `<Navbar />`; CA2 will upgrade these views into React Router URLs.)*
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```text
+[Top Navigation Bar]
+ ├── View 1: Floorplan Studio (/events/:id/floorplan)
+ │     ├── Switch Event Preset (CCA Fair / Book Fair)
+ │     ├── Scrub Time Slider (09:00 – 21:00)
+ │     ├── Click Participant Card ─▶ Click 2D Zone Tile (Assign / Move / Unassign)
+ │     └── Inspect Conflicts in Conflict Inspector Panel
+ │
+ ├── View 2: Submit Space Request (/events/:id/request)
+ │     ├── Fill Participant Details, Time Slot, & Requirement Tags
+ │     ├── Client-Side Validation & Feedback Banner
+ │     └── Quick Action: "View Request in Floorplan Studio"
+ │
+ └── View 3: Schedule & Lookup (/events/:id/schedule)
+       ├── Search & Filter Bookings (Status / Tag / Hour)
+       ├── Empty / No-Result State Handling
+       └── Quick Action: "Jump to Hour on Map" (navigates back to View 1 at booking.startHour)
+```
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## Component tree
 
-### Deployment
+```text
+App (holds top-level state: events, activeEventId, zones, bookings, activeView, selectedHour, selectedBookingId)
+├── Navbar (props: activeView, setActiveView, activeEvent, events, onSelectEvent, conflictCount)
+│
+├── [View 1] FloorplanStudioPage
+│    ├── StudioStatsBar (props: activeCount, unassignedCount, conflictCount)
+│    ├── TimeScrubber (props: startHour, endHour, selectedHour, onHourChange)
+│    ├── ParticipantSidebar (props: bookings, selectedHour, selectedBookingId, onSelectBooking, filterStatus, setFilterStatus)
+│    │    └── ParticipantCard (props: booking, isSelected, hasConflict, onSelect)
+│    ├── FloorGrid (props: zones, bookings, selectedHour, selectedBookingId, conflictsByZone, onAssignZone, onUnassignZone)
+│    │    └── ZoneTile (props: zone, activeBookings, conflictDetails, isHighlighted, onClickZone, onUnassign)
+│    └── ConflictInspector (props: conflicts, selectedZone, zones, onJumpToZone)
+│
+├── [View 2] RequestFormPage
+│    └── SpaceRequestForm (props: activeEvent, existingBookings, onAddBooking, onNavigateToStudio)
+│         └── TagSelector (props: availableTags, selectedTags, onToggleTag)
+│
+└── [View 3] ScheduleLookupPage
+     ├── ScheduleFilterBar (props: searchQuery, statusFilter, onSearchChange, onFilterChange)
+     ├── BookingTable / BookingList (props: filteredBookings, zones, onJumpToMap, onDeleteBooking)
+     │    └── BookingRow (props: booking, assignedZoneLabel, status, onJumpToMap, onDelete)
+     └── EmptyStateNotice (conditional: shown when filteredBookings.length === 0)
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+---
 
-### `npm run build` fails to minify
+## Mock data and CA2 entities
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### CA1 Mock Data (`src/data/mockEvents.js`)
+CA1 uses structured local JavaScript arrays/objects designed to mirror the exact relational entities planned for CA2:
+* **`mockEvents`:** 2 event presets (`"CCA Fair — Hall A"` and `"Book Convention — Atrium"`), defining operating hours (`9`–`21`) and 2D grid dimensions (`rows: 3, cols: 4`).
+* **`mockZones`:** 12 zone objects per event (`B1`–`B12`), each storing grid coordinates (`row`, `col`), area label (`"Entrance"`, `"Center"`, `"Back Corner"`), and physical trait arrays (`["hasPower", "wideAisle", "corner"]`).
+* **`mockBookings`:** 8–10 realistic participants per event (including **2–3 intentional pre-seeded conflicts** at peak hours like `14:00` so conflict detection and time scrubbing are immediately demonstrable on first load).
+
+### Planned Backend Data Entities (CA2 Database Schema)
+
+| Entity | Key Fields & Data Types | Relationships / Purpose |
+| :--- | :--- | :--- |
+| **`Users`** | `id` (PK), `name` (String), `email` (String, Unique), `passwordHash` (String), `role` (`"organizer"` \| `"participant"`), `organizationName` (String), `createdAt` (Timestamp) | Supports role-based auth (`Organizer` manages layouts/approvals; `Participant` submits/tracks own requests). |
+| **`Events`** | `id` (PK), `title` (String), `eventDate` (Date), `startHour` (Int), `endHour` (Int), `rows` (Int), `cols` (Int), `presetType` (String), `isPublished` (Boolean), `createdBy` (FK → `Users.id`) | Represents each fair/event space configuration and controls public live-map publishing. |
+| **`Zones`** | `id` (PK), `eventId` (FK → `Events.id`), `label` (String), `row` (Int), `col` (Int), `areaName` (String), `traits` (JSON/Array of Strings) | Represents each physical booth/table slot on the 2D grid and its physical capabilities. |
+| **`Bookings`** | `id` (PK), `eventId` (FK → `Events.id`), `zoneId` (FK → `Zones.id`, Nullable), `userId` (FK → `Users.id`), `title` (String), `category` (String), `requires` (JSON/Array), `spreadTag` (String \| Null), `drawLevel` (`"Anchor"` \| `"Standard"` \| `"Quiet"`), `startHour` (Int), `endHour` (Int), `status` (`"pending"` \| `"assigned"` \| `"conflict"` \| `"rejected"`), `notes` (String) | Stores participant requests, shift windows, tag requirements, and live zone assignments. |
+
+---
+
+## Planned API endpoints for CA2
+
+| Method | Path | Purpose | Auth / Role | Expected Data (Request → Response) |
+| :--- | :--- | :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | Register a new organizer or participant account | Public | **Req:** `{ name, email, password, role, organizationName }`<br>**Res (201):** `{ user: { id, name, email, role }, token }` |
+| `POST` | `/api/auth/login` | Authenticate user and issue JWT token | Public | **Req:** `{ email, password }`<br>**Res (200):** `{ token, user: { id, name, role, organizationName } }` |
+| `GET` | `/api/events` | Retrieve list of available/managed events | Authenticated | **Req:** Query `?publishedOnly=true` (optional)<br>**Res (200):** `[{ id, title, eventDate, startHour, endHour, rows, cols, isPublished }]` |
+| `POST` | `/api/events` | Create a new event and auto-seed grid zones | Organizer | **Req:** `{ title, eventDate, startHour, endHour, rows, cols, presetType }`<br>**Res (201):** `{ event, zones: [...] }` |
+| `GET` | `/api/events/:id` | Fetch full event layout, zones, and bookings | Authenticated / Public (if published) | **Req:** Param `id`<br>**Res (200):** `{ event, zones: [...], bookings: [...] }` |
+| `PATCH` | `/api/zones/:zoneId` | Update physical traits of a booth/zone | Organizer | **Req:** `{ traits: ["hasPower", "wideAisle"], areaName }`<br>**Res (200):** `{ updatedZone }` |
+| `POST` | `/api/events/:id/bookings` | Submit a new participant space & tag request | Participant / Organizer | **Req:** `{ title, category, requires, spreadTag, drawLevel, startHour, endHour, notes }`<br>**Res (201):** `{ booking }` |
+| `PATCH` | `/api/bookings/:id/assign` | Assign/move booking to a zone (or `null`) + validate overlaps/rules | Organizer | **Req:** `{ zoneId }`<br>**Res (200):** `{ booking, detectedConflicts: [...] }` |
+| `GET` | `/api/bookings/:id/suggest` | Score empty compatible zones for a booking | Organizer | **Req:** Param `bookingId`<br>**Res (200):** `[{ zoneId, label, score, reasons: [...] }]` |
+| `PATCH` | `/api/bookings/:id` | Edit time slot, tags, or booking details | Owner (if pending) / Organizer | **Req:** `{ startHour?, endHour?, requires?, spreadTag?, status? }`<br>**Res (200):** `{ updatedBooking }` |
+| `DELETE` | `/api/bookings/:id` | Cancel or remove a space request | Owner / Organizer | **Req:** Param `id`<br>**Res (200):** `{ message: "Booking deleted", id }` |
+
+---
+
+## Team and evidence
+
+### Team Ownership Summary
+*(Edit rows to match 2 or 3 students and replace bracketed fields with actual file paths and commit hashes.)*
+
+| Student Name & ID | Assigned Pages / Components / Features | Key Files Owned | Key Commit Reference(s) |
+| :--- | :--- | :--- | :--- |
+| **[Student 1 Name (`StudentID`)]** | **Floorplan Studio & Rule Engine:** Built 2D `FloorGrid`, `ZoneTile` conditional conflict glows, and spatial/time-overlap validation logic (`requires`, `spreadTag`, `drawLevel`, Manhattan neighbor checks). | `src/components/FloorGrid.jsx`, `src/components/ZoneTile.jsx`, `src/utils/conflictChecker.js` | `[commit-hash-1]` |
+| **[Student 2 Name (`StudentID`)]** | **Time Scrubber & Assignment Controls:** Built `TimeScrubber` range slider, `ParticipantSidebar` click-to-assign queue, `ConflictInspector` explanations, and `StudioStatsBar`. | `src/components/TimeScrubber.jsx`, `src/components/ParticipantSidebar.jsx`, `src/components/ConflictInspector.jsx` | `[commit-hash-2]` |
+| **[Student 3 Name (`StudentID`)]** *(Remove row if 2-person team)* | **Request Intake, Schedule Lookup & Mock Presets:** Built `SpaceRequestForm` with inline validation/feedback, `ScheduleLookupPage` search/filter/empty states, `Navbar`, and `mockEvents.js` presets. | `src/components/SpaceRequestForm.jsx`, `src/pages/ScheduleLookupPage.jsx`, `src/data/mockEvents.js` | `[commit-hash-3]` |
+
+### Individual Improvement Notes (From Testing & Feedback)
+* **[Student 1 Name]:** *[e.g., After testing, users saw red/amber tile borders but didn't know which rule failed, so I added explicit trait icons (`⚡`, `↔`) and conflict reason badges inside `ZoneTile.jsx`.]*
+* **[Student 2 Name]:** *[e.g., Added a "Highlight Compatible Spots" helper and instant unassigned counter after testers struggled to spot plug-equipped empty booths during busy hours.]*
+* **[Student 3 Name]:** *[e.g., Added a "Jump to Hour on Map" button inside `ScheduleLookupPage` and preset switching after feedback showed users wanted to test quiet book-convention rules separately from CCA fair rules.]*
+
+---
+
+## Repository and commit insights
+
+* **GitHub Repository Link:** `[INSERT_GITHUB_REPO_URL]`
+* **Lecturer Collaborator Access:** `[Confirmed — Lecturer GitHub username added as collaborator]`
+
+### GitHub Insights — Contributor Commit Distribution
+*(Insert screenshot from GitHub → **Insights** → **Contributors** showing commit distribution across all team members)*
+
+![GitHub Commit Insights](./screenshots/github-insights.png)
+
+---
+
+## Frontend screenshots
+
+### View 1: Floorplan Studio (2D Grid, Conflict Glows & Time Scrubber)
+![Floorplan Studio Screenshot](./screenshots/floorplan-studio.png)
+
+### View 2: Submit Space Request Form (Validation & User Feedback)
+![Space Request Form Screenshot](./screenshots/request-form.png)
+
+### View 3: Schedule & Conflict Lookup (Filters & Jump-to-Hour)
+![Schedule Lookup Screenshot](./screenshots/schedule-lookup.png)
+
+---
+
+## CA1 submission checklist
+
+Complete these checks before zipping the submission.
+
+## Academic integrity and AI use
+*(Update honestly to reflect your team's actual workflow per Section 9 of the C304 guidelines.)*
+* AI tools were used to assist with **[e.g., problem research, structuring documentation templates, brainstorming conflict-checking edge cases, and debugging React state logic]**.
+* All submitted React components, styling, mock data, and documentation were reviewed, tested, and understood by the team members listed above, and each member can independently explain and modify their owned code.
