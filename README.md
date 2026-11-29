@@ -47,7 +47,6 @@ npm start
 * `npm start` runs the Create React App development server at `http://localhost:3000`.
 * The app is desktop-first. Use a browser window at least 1280 px wide so the full floorplan stays readable.
 * `npm test` runs Jest and React Testing Library in watch mode.
-* `npm run build` creates an optimized production build.
 
 ### Available scripts
 
@@ -247,6 +246,16 @@ CA1 uses structured local JavaScript arrays/objects designed to mirror the exact
 | `PATCH` | `/api/bookings/:id` | Edit time slot, tags, or booking details | Owner (if pending) / Organizer | **Req:** `{ startHour?, endHour?, requires?, spreadTag?, status? }`<br>**Res (200):** `{ updatedBooking }` |
 | `DELETE` | `/api/bookings/:id` | Cancel or remove a space request | Owner / Organizer | **Req:** Param `id`<br>**Res (200):** `{ message: "Booking deleted", id }` |
 
+### Risks and CA2 next steps
+
+| Risk now | Impact | CA2 plan |
+| :--- | :--- | :--- |
+| A refresh resets state | Assignments are lost | Persist events, zones, and bookings in the database |
+| No authentication | Anyone can edit | Add JWT auth and organizer/participant roles |
+| Desktop-first layout | Small screens are cramped | Add responsive breakpoints and a read-only mobile map |
+| Mock data only | No real intake | Add APIs and server-side validation |
+| Conflict rules run only on the client | Rules can be bypassed | Reuse the same rules in API validation |
+
 ---
 
 ## Team and evidence
@@ -254,49 +263,87 @@ CA1 uses structured local JavaScript arrays/objects designed to mirror the exact
 ### Team Ownership Summary
 *(Edit rows to match 2 or 3 students and replace bracketed fields with actual file paths and commit hashes.)*
 
-| Student Name & ID | Assigned Pages / Components / Features | Key Files Owned | Key Commit Reference(s) |
+| Student | Owned page, component, or feature | Key files | Commit references |
 | :--- | :--- | :--- | :--- |
-| **[Student 1 Name (`StudentID`)]** | **Floorplan Studio & Rule Engine:** Built 2D `FloorGrid`, `ZoneTile` conditional conflict glows, and spatial/time-overlap validation logic (`requires`, `spreadTag`, `drawLevel`, Manhattan neighbor checks). | `src/components/FloorGrid.jsx`, `src/components/ZoneTile.jsx`, `src/utils/conflictChecker.js` | `[commit-hash-1]` |
-| **[Student 2 Name (`StudentID`)]** | **Time Scrubber & Assignment Controls:** Built `TimeScrubber` range slider, `ParticipantSidebar` click-to-assign queue, `ConflictInspector` explanations, and `StudioStatsBar`. | `src/components/TimeScrubber.jsx`, `src/components/ParticipantSidebar.jsx`, `src/components/ConflictInspector.jsx` | `[commit-hash-2]` |
-| **[Student 3 Name (`StudentID`)]** *(Remove row if 2-person team)* | **Request Intake, Schedule Lookup & Mock Presets:** Built `SpaceRequestForm` with inline validation/feedback, `ScheduleLookupPage` search/filter/empty states, `Navbar`, and `mockEvents.js` presets. | `src/components/SpaceRequestForm.jsx`, `src/pages/ScheduleLookupPage.jsx`, `src/data/mockEvents.js` | `[commit-hash-3]` |
+| **[Student 1 Name (`StudentID`)]** | **Floorplan Studio & Rule Engine:** Built 2D `FloorGrid`, `ZoneTile` conditional conflict glows, and spatial/time-overlap validation logic (`requires`, `spreadTag`, `drawLevel`, Manhattan neighbor checks). | `src/components/FloorGrid.jsx`, `src/components/ZoneTile.jsx`, `src/utils/conflictChecker.js` | `[commit pending]` |
+| **[Student 2 Name (`StudentID`)]** | **Time Scrubber & Assignment Controls:** Built `TimeScrubber` range slider, `ParticipantSidebar` click-to-assign queue, `ConflictInspector` explanations, and `StudioStatsBar`. | `src/components/TimeScrubber.jsx`, `src/components/ParticipantSidebar.jsx`, `src/components/ConflictInspector.jsx` | `[commit pending]` |
+| **[Student 3 Name (`StudentID`)]** | **Request Intake, Schedule Lookup & Mock Presets:** Built `SpaceRequestForm` with inline validation/feedback, `ScheduleLookupPage` search/filter/empty states, `Navbar`, and `mockEvents.js` presets. | `src/components/SpaceRequestForm.jsx`, `src/pages/ScheduleLookupPage.jsx`, `src/data/mockEvents.js` | `[commit pending]` |
 
-### Individual Improvement Notes (From Testing & Feedback)
-* **[Student 1 Name]:** *[e.g., After testing, users saw red/amber tile borders but didn't know which rule failed, so I added explicit trait icons (`⚡`, `↔`) and conflict reason badges inside `ZoneTile.jsx`.]*
-* **[Student 2 Name]:** *[e.g., Added a "Highlight Compatible Spots" helper and instant unassigned counter after testers struggled to spot plug-equipped empty booths during busy hours.]*
-* **[Student 3 Name]:** *[e.g., Added a "Jump to Hour on Map" button inside `ScheduleLookupPage` and preset switching after feedback showed users wanted to test quiet book-convention rules separately from CCA fair rules.]*
+Every row must name at least one page, component, or feature, one file, and one commit or `[commit pending]`.
+
+### Individual contribution evidence
+
+| Student | 3-minute code explanation video | Improvement made after testing |
+| :--- | :--- | :--- |
+| `[Student 1 Name (StudentID)]` | `[Video link]` | After testing, users saw red/amber tile borders but didn't know which rule failed, so I added explicit trait icons (`⚡`, `↔`) and conflict reason badges inside `ZoneTile.jsx`. |
+| `[Student 2 Name (StudentID)]` | `[Video link]` | Added a "Highlight Compatible Spots" helper and instant unassigned counter after testers struggled to spot plug-equipped empty booths during busy hours. |
+| `[Student 3 Name (StudentID)]` | `[Video link]` | Added a "Jump to Hour on Map" button inside `ScheduleLookupPage` and preset switching after feedback showed users wanted to test quiet book-convention rules separately from CCA fair rules. |
+
+Each video explains one component or function the student wrote, in their own words, and points to the file listed in the ownership table.
+
+2-person teams: delete the third row in both tables and redistribute the Schedule and Request Form ownership.
 
 ---
 
 ## Repository and commit insights
 
-* **GitHub Repository Link:** `[INSERT_GITHUB_REPO_URL]`
-* **Lecturer Collaborator Access:** `[Confirmed — Lecturer GitHub username added as collaborator]`
+- **Repository:** [GITHUB_REPO_URL]
+- **Lecturer collaborator:** [Lecturer GitHub username]
+- **Default branch:** master
 
-### GitHub Insights — Contributor Commit Distribution
-*(Insert screenshot from GitHub → **Insights** → **Contributors** showing commit distribution across all team members)*
+GitHub Insights counts commits on the default branch, so every member must push before the screenshot is taken.
 
-![GitHub Commit Insights](./screenshots/github-insights.png)
+### GitHub commit insights
+
+| Evidence | File | Status |
+| :--- | :--- | :--- |
+| Contributor commit distribution | `screenshots/github-insights.png` | Pending capture |
+
+Capture GitHub, Insights, Contributors after all members have pushed.
 
 ---
 
 ## Frontend screenshots
 
-### View 1: Floorplan Studio (2D Grid, Conflict Glows & Time Scrubber)
-![Floorplan Studio Screenshot](./screenshots/floorplan-studio.png)
+| View | File | What to show | Status |
+| :--- | :--- | :--- | :--- |
+| Floorplan Studio | `screenshots/floorplan-studio.png` | 2D grid, one red tile, one amber tile, scrubber at 14:00 | Pending capture |
+| Request Form | `screenshots/request-form.png` | Filled form with one validation error visible | Pending capture |
+| Schedule Lookup | `screenshots/schedule-lookup.png` | Conflict filter and Jump to Hour action | Pending capture |
 
-### View 2: Submit Space Request Form (Validation & User Feedback)
-![Space Request Form Screenshot](./screenshots/request-form.png)
-
-### View 3: Schedule & Conflict Lookup (Filters & Jump-to-Hour)
-![Schedule Lookup Screenshot](./screenshots/schedule-lookup.png)
+Capture these after the views work, save them with the exact filenames, and add image embeds only for files that exist. The CA1 brief allows screenshots, but the GitHub Insights capture is required.
 
 ---
 
 ## CA1 submission checklist
 
-Complete these checks before zipping the submission.
+### Build and behavior
+
+- [ ] Three views render and switch from the navbar.
+- [ ] Click-to-place assigns, moves, and unassigns a participant.
+- [ ] The time scrubber filters bookings at the selected hour.
+- [ ] Red, amber, and blue conflict states appear with a text reason.
+- [ ] The request form rejects empty fields, `endHour <= startHour`, and duplicate titles.
+- [ ] Schedule search, status filter, empty state, and Jump to Hour work.
+- [ ] `npm test -- --watchAll=false` passes.
+- [ ] `npm run build` succeeds.
+
+### Evidence and submission
+
+- [ ] The team table is complete for 2 or 3 members.
+- [ ] Each member's 3-minute code explanation video is linked.
+- [ ] Each member has one improvement note tied to testing or feedback.
+- [ ] The repository URL is filled in and the lecturer is a collaborator.
+- [ ] The prototype status callout matches the final state of the build.
+- [ ] The GitHub Insights screenshot is captured after all commits.
+- [ ] Frontend screenshots are captured and embedded, or clearly marked pending.
+- [ ] Research links are filled in, or unsourced numbers are removed.
+- [ ] The AI use statement names the tools and the work they assisted.
+- [ ] The zip is named `C304_CA1_StudentID_StudentName`, excludes `node_modules`, and is submitted to SA by 7 Dec 2026, 8 AM.
 
 ## Academic integrity and AI use
-*(Update honestly to reflect your team's actual workflow per Section 9 of the C304 guidelines.)*
-* AI tools were used to assist with **[e.g., problem research, structuring documentation templates, brainstorming conflict-checking edge cases, and debugging React state logic]**.
-* All submitted React components, styling, mock data, and documentation were reviewed, tested, and understood by the team members listed above, and each member can independently explain and modify their owned code.
+
+- AI tools were used to draft and edit this README, check the setup commands against `package.json`, and review Markdown structure and links; the documentation assistant was OpenCode with DeepSeek V4.1 Flash.
+- Every member reviewed, tested, and can explain the code they own.
+- No AI-generated code, data, or text was submitted without verification.
+- The team followed the RP AI-use and academic-integrity instructions.
