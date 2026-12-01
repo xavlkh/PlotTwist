@@ -48,7 +48,7 @@ function ParticipantSidebar(props) {
                     }}
                 >
                     <span>{participantName}</span>
-                    <span>{assignmentStatus}</span>
+                    <span>Assignment: {assignmentStatus}</span>
                 </button>
                 </li>
             );
