@@ -1,23 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import TimeScrubber from './components/TimeScrubber';
+import ParticipantSidebar from './components/ParticipantSidebar';
+import { mockEvents } from './data/MockEvents';
 
 function App() {
+  const event = mockEvents[0];
+
+  const [selectedHour, setSelectedHour] = useState(event.startHour);
+  const [selectedParticipantId, setSelectedParticipantId] = useState(null);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <TimeScrubber
+        selectedHour={selectedHour}
+        startHour={event.startHour}
+        endHour={event.endHour}
+        onHourChange={setSelectedHour}
+      />
+
+      <p>Selected hour: {selectedHour}</p>
+
+      <ParticipantSidebar
+        participants={event.bookings}
+        selectedParticipantId={selectedParticipantId}
+        onParticipantSelect={setSelectedParticipantId}
+      />
     </div>
   );
 }
