@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import TimeScrubber from './components/TimeScrubber';
 import ParticipantSidebar from './components/ParticipantSidebar';
-import { mockEvents } from './data/mockEvents';
 import StudioStatsBar from './components/StudioStatsBar';
+import ConflictInspector from './components/ConflictInspector';
+import { mockEvents } from './data/mockEvents';
+import { findConflicts } from './utils/conflictChecker';
 
 function App() {
   const event = mockEvents[0];
@@ -11,11 +13,17 @@ function App() {
   const [selectedParticipantId, setSelectedParticipantId] = useState(null);
 
   const activeBookings = event.bookings.filter(function (booking) {
-  return (
-    booking.startHour <= selectedHour &&
-    booking.endHour > selectedHour
+    return (
+      booking.startHour <= selectedHour &&
+      booking.endHour > selectedHour
     );
   });
+
+  const conflicts = findConflicts(
+    event.bookings,
+    event.zones,
+    selectedHour
+  );
 
   const activeCount = activeBookings.length;
 
@@ -23,9 +31,7 @@ function App() {
     return booking.zoneId === null;
   }).length;
 
-  const conflictCount = activeBookings.filter(function (booking) {
-    return booking.status === 'conflict';
-  }).length;
+  const conflictCount = conflicts.length;
 
   return (
     <div>
@@ -34,7 +40,7 @@ function App() {
         unassignedCount={unassignedCount}
         conflictCount={conflictCount}
       />
-      
+
       <TimeScrubber
         selectedHour={selectedHour}
         startHour={event.startHour}
@@ -42,10 +48,14 @@ function App() {
         onHourChange={setSelectedHour}
       />
 
-      <p>Selected hour: {selectedHour}</p>
+      <p>
+        Selected hour: {selectedHour}:00
+      </p>
+
+      <ConflictInspector conflicts={conflicts} />
 
       <ParticipantSidebar
-        participants={event.bookings}
+        participants={activeBookings}
         selectedParticipantId={selectedParticipantId}
         onParticipantSelect={setSelectedParticipantId}
       />
