@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import TimeScrubber from './components/TimeScrubber';
 import ParticipantSidebar from './components/ParticipantSidebar';
-import { mockEvents } from './data/MockEvents';
+import { mockEvents } from './data/mockEvents';
 
 function App() {
   const event = mockEvents[0];
