@@ -1,0 +1,30 @@
+.time-scrubber {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid #d7dee7;
+  border-radius: 14px;
+  background: #fbfcfd;
+}
+
+.time-scrubber label {
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.time-scrubber input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #2563eb;
+}
+
+@media (max-width: 620px) {
+  .time-scrubber {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

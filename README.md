@@ -11,7 +11,7 @@
 
 ---
 
-> **Prototype status:** The repository currently contains only the Create React App starter. The CA1 views, components, mock data, screenshots, and evidence described below are planned, not built. The [submission checklist](#ca1-submission-checklist) records what is done; do not treat planned items as finished.
+> **Prototype status:** CA1 is in progress. The mock data, conflict engine, and Floorplan Studio grid are built; the Request Form and Schedule Lookup views, screenshots, and evidence are still planned. The [submission checklist](#ca1-submission-checklist) records what is done; do not treat planned items as finished.
 
 ## Contents
 
@@ -65,7 +65,9 @@ src/
 ├── App.js                 # top-level state and view switching
 ├── components/            # Navbar, TimeScrubber, FloorGrid, ZoneTile, ...
 ├── pages/                 # FloorplanStudioPage, RequestFormPage, ScheduleLookupPage
-├── data/mockEvents.js     # event presets, zones, bookings
+├── data/
+│   ├── mockEvents.js      # event presets, zones, bookings
+│   └── mockEntities.js    # CA2 entity field lists
 └── utils/conflictChecker.js
 ```
 
@@ -121,15 +123,15 @@ A desktop-first React + Node.js web application will replace scattered messages 
 
 ### Planned CA1 features
 
-The current repository is the Create React App starter; none of these features are implemented yet. The table below is the CA1 build target.
+The Floorplan Studio is built; the Request Form and Schedule Lookup views are still planned. The table below is the CA1 build target.
 
 | Feature               | What the user will do                          | What the app will show                      |
 | :-------------------- | :--------------------------------------------- | :------------------------------------------ |
 | Multi-preset switcher | Switches between CCA Fair and Book Convention  | Different zones, traits, and bookings       |
-| 2D CSS-grid floorplan | Scans zones and clicks a participant or a zone | Traits, current assignments, conflict glow  |
-| Rule engine           | Places or moves a participant                  | Red, amber, or blue reason for each flag    |
+| 2D CSS-grid floorplan | Scans zones and reads current assignments      | Traits, current assignments, conflict glow  |
+| Rule engine           | Assigns or moves a participant                | Red, amber, or blue reason for each flag    |
 | Time scrubber         | Drags from 09:00 to 21:00                      | Occupancy and overlaps at the selected hour |
-| Click-to-place        | Selects a participant, then a zone             | Assign, move, or unassign                   |
+| Booth dropdowns       | Chooses a booth for each participant           | Assign, move, or unassign                   |
 | Request form          | Enters details, tags, and a time window        | Inline errors, success banner, new booking  |
 | Schedule lookup       | Searches, filters, and jumps to an hour        | Status, empty state, map jump               |
 
@@ -152,8 +154,8 @@ _(The CA1 build will use state-based view switching via `<Navbar />`; CA2 will u
  ├── View 1: Floorplan Studio (/events/:id/floorplan)
  │     ├── Switch Event Preset (CCA Fair / Book Convention)
  │     ├── Scrub Time Slider (09:00 – 21:00)
- │     ├── Click Participant Card ─▶ Click 2D Zone Tile (Assign / Move / Unassign)
- │     └── Inspect Conflicts in Conflict Inspector Panel
+ │     ├── Choose a Booth for Each Participant (Assign / Move / Unassign)
+ │     └── Inspect Conflict Reasons on the Tiles
  │
  ├── View 2: Submit Space Request (/events/:id/request)
  │     ├── Fill Participant Details, Time Slot, & Requirement Tags
@@ -171,15 +173,15 @@ _(The CA1 build will use state-based view switching via `<Navbar />`; CA2 will u
 Run this only after the three views are implemented; it does not describe the current CRA starter.
 
 1. Open Floorplan Studio and switch from CCA Fair to Book Convention. Point out the trait icons.
-2. Select a participant that requires power and place it on a zone without `hasPower`. Show the red reason.
-3. Place two incompatible `spreadTag` participants in adjacent zones. Show the amber reason.
+2. Choose a booth without `hasPower` for a participant that requires power. Show the red reason.
+3. Assign two incompatible `spreadTag` participants to adjacent zones. Show the amber reason.
 4. Scrub to 14:00. Show the seeded double-booking.
 5. Submit a request with `endHour <= startHour`. Show the inline error, fix it, and submit.
 6. Open Schedule, filter to Conflicts, and use Jump to Hour.
 
 ### Planned CA1 requirements coverage
 
-The current repository is the CRA starter; nothing in this table is implemented yet. The mappings below are the CA1 build target.
+The Floorplan Studio covers the React, component, prop, state, list, and conditional-rendering rows. The request form and schedule rows are still planned.
 
 | CA1 requirement                  | Planned demonstration in the CA1 build                                      |
 | :------------------------------- | :-------------------------------------------------------------------------- |
@@ -187,31 +189,30 @@ The current repository is the CRA starter; nothing in this table is implemented 
 | Multiple meaningful views        | Floorplan Studio, Request Form, Schedule Lookup                             |
 | Clear component responsibilities | Component tree; each component has one job                                  |
 | Props between components         | `App` passes zones, bookings, and handlers to pages and children            |
-| State for changing data          | `activeView`, `selectedHour`, `selectedBookingId`, form fields, filters     |
+| State for changing data          | `bookings`, `selectedHour`, `activeView`, form fields, filters              |
 | Form with validation             | `SpaceRequestForm` checks required fields, time order, and duplicate titles |
 | List from an array of objects    | Floorplan zones, participant cards, booking rows                            |
 | Conditional rendering            | Conflict glows, empty states, validation messages, selected states          |
 | Each student owns work           | Team ownership table                                                        |
-| Mock data maps to CA2            | `mockEvents`, `mockZones`, `mockBookings` mirror Events, Zones, Bookings    |
+| Mock data maps to CA2            | `mockEvents`, `mockZones`, `mockBookings` use the Events, Zones, Bookings fields |
 
 ---
 
 ## Component tree
 
-**Planned architecture (not yet implemented).** The tree below is the CA1 build target; the repository currently contains only the Create React App starter.
+**Partially implemented.** `FloorplanStudioPage`, `FloorGrid`, `ZoneTile`, `AssignmentPanel`, and `TimeScrubber` exist; the remaining components are planned. The tree below is the CA1 build target.
 
 ```text
-App (holds top-level state: events, activeEventId, zones, bookings, activeView, selectedHour, selectedBookingId)
+App (holds top-level state: events, activeEventId, zones, bookings, activeView, selectedHour)
 ├── Navbar (props: activeView, setActiveView, activeEvent, events, onSelectEvent, conflictCount)
 │
 ├── [View 1] FloorplanStudioPage
-│    ├── StudioStatsBar (props: activeCount, unassignedCount, conflictCount)
 │    ├── TimeScrubber (props: startHour, endHour, selectedHour, onHourChange)
-│    ├── ParticipantSidebar (props: bookings, selectedHour, selectedBookingId, onSelectBooking, filterStatus, setFilterStatus)
-│    │    └── ParticipantCard (props: booking, isSelected, hasConflict, onSelect)
-│    ├── FloorGrid (props: zones, bookings, selectedHour, selectedBookingId, conflictsByZone, onAssignZone, onUnassignZone)
-│    │    └── ZoneTile (props: zone, activeBookings, conflictDetails, isHighlighted, onClickZone, onUnassign)
-│    └── ConflictInspector (props: conflicts, selectedZone, zones, onJumpToZone)
+│    ├── FloorGrid (props: zones, bookings, selectedHour, conflictsByZone)
+│    │    └── ZoneTile (props: zone, activeBookings, conflict)
+│    ├── AssignmentPanel (props: bookings, zones, onAssignBooking)
+│    ├── StudioStatsBar (planned)
+│    └── ConflictInspector (planned; conflict reasons currently show on ZoneTile)
 │
 ├── [View 2] RequestFormPage
 │    └── SpaceRequestForm (props: activeEvent, existingBookings, onAddBooking, onNavigateToStudio)
@@ -228,15 +229,17 @@ App (holds top-level state: events, activeEventId, zones, bookings, activeView, 
 
 ## Mock data and CA2 entities
 
-### Planned CA1 Mock Data (`src/data/mockEvents.js`, to be created)
+### CA1 mock data (`src/data/mockEvents.js`)
 
-The CA1 build will use structured local JavaScript arrays/objects designed to mirror the planned CA2 Events, Zones, and Bookings entities. The file does not exist yet; the contents below are the planned seed data.
+The mock data is plain arrays of objects. Each object uses the same field names as the CA2 table below so the data can move into the database later. User ids are placeholders until CA2 adds authentication.
 
-- **`mockEvents`:** will define 2 event presets (`"CCA Fair, Hall A"` and `"Book Convention, Atrium"`), operating hours (`9`–`21`), and 2D grid dimensions (`rows: 3, cols: 4`).
-- **`mockZones`:** will contain 12 zone objects per event (`B1`–`B12`), each storing grid coordinates (`row`, `col`), area label (`"Entrance"`, `"Center"`, `"Back Corner"`), and physical trait arrays (`["hasPower", "wideAisle", "corner"]`).
-- **`mockBookings`:** will hold 8–10 realistic participants per event (including **2–3 intentional pre-seeded conflicts** at peak hours like `14:00` so conflict detection and time scrubbing are immediately demonstrable on first load).
+- **`mockEvents`:** defines 2 event presets (`"CCA Fair, Hall A"` and `"Book Convention, Atrium"`), operating hours (`9`–`21`), and 2D grid dimensions (`rows: 3, cols: 4`).
+- **`mockZones`:** contains 12 zone objects per event (`B1`–`B12`), each storing grid coordinates (`row`, `col`), area label (`"Entrance"`, `"Center"`, `"Back Corner"`), and physical trait arrays (`["hasPower", "wideAisle", "corner"]`).
+- **`mockBookings`:** holds 10 realistic bookings per event, including **pre-seeded double-booking, neighbor-clash, and missing-trait conflicts** at `14:00` so conflict detection and time scrubbing are immediately demonstrable on first load.
 
-### Planned Backend Data Entities (CA2 Database Schema)
+### CA2 data entities (`src/data/mockEntities.js`)
+
+`mockEntities.js` lists the same fields as plain arrays for quick reference. The table below is the full definition.
 
 | Entity         | Key Fields & Data Types                                                                                                                                                                                                                                                                                                                                                                      | Relationships / Purpose                                                                                      |
 | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------- |
@@ -283,7 +286,7 @@ _(Edit rows to match 2 or 3 students and replace bracketed fields with actual fi
 
 | Student                      | Owned page, component, or feature                                                                                                                                                                                                | Target files (to be created)                                                                                                                            | Commit references  |
 | :--------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------- |
-| [Student 1 Name (StudentID)] | **Floorplan Studio & Rule Engine (planned):** Will build the 2D `FloorGrid`, `ZoneTile` conditional conflict glows, and spatial/time-overlap validation logic (`requires`, `spreadTag`, `drawLevel`, Manhattan neighbor checks). | `src/pages/FloorplanStudioPage.jsx`, `src/components/FloorGrid.jsx`, `src/components/ZoneTile.jsx`, `src/utils/conflictChecker.js`                      | `[commit pending]` |
+| [Student 1 Name (StudentID)] | **Floorplan Studio & Rule Engine:** Built the 2D `FloorGrid`, `ZoneTile` conditional conflict glows, and spatial/time-overlap validation logic (`requires`, `spreadTag`, `drawLevel`, Manhattan neighbor checks). | `src/pages/FloorplanStudioPage.jsx`, `src/components/FloorGrid.jsx`, `src/components/ZoneTile.jsx`, `src/utils/conflictChecker.js`                      | `[commit pending]` |
 | [Student 2 Name (StudentID)] | **Time Scrubber & Assignment Controls (planned):** Will build the `TimeScrubber` range slider, `ParticipantSidebar` click-to-assign queue, `ConflictInspector` explanations, and `StudioStatsBar`.                               | `src/components/TimeScrubber.jsx`, `src/components/ParticipantSidebar.jsx`, `src/components/ConflictInspector.jsx`, `src/components/StudioStatsBar.jsx` | `[commit pending]` |
 | [Student 3 Name (StudentID)] | **Request Intake, Schedule Lookup & Mock Presets (planned):** Will build `SpaceRequestForm` with inline validation/feedback, `ScheduleLookupPage` search/filter/empty states, `Navbar`, and `mockEvents.js` presets.             | `src/components/Navbar.jsx`, `src/components/SpaceRequestForm.jsx`, `src/pages/ScheduleLookupPage.jsx`, `src/data/mockEvents.js`                        | `[commit pending]` |
 
@@ -336,9 +339,9 @@ Capture these after the views work, save them with the exact filenames, and add 
 ### Build and behavior
 
 - [ ] Three views render and switch from the navbar.
-- [ ] Click-to-place assigns, moves, and unassigns a participant.
-- [ ] The time scrubber filters bookings at the selected hour.
-- [ ] Red, amber, and blue conflict states appear with a text reason.
+- [x] The assignment dropdowns assign, move, and unassign a participant.
+- [x] The time scrubber filters bookings at the selected hour.
+- [x] Red, amber, and blue conflict states appear with a text reason.
 - [ ] The request form rejects empty fields, `endHour <= startHour`, and duplicate titles.
 - [ ] Schedule search, status filter, empty state, and Jump to Hour work.
 - [x] `npm test -- --watchAll=false` passes for the CRA starter test.
@@ -364,4 +367,3 @@ Capture these after the views work, save them with the exact filenames, and add 
 - AI tools were used to draft and edit this README, check the setup commands against `package.json`, and review Markdown structure and links.
 - Before submission, every member must review, test, and be able to explain the code they own.
 - All AI-assisted content will be verified by the team before submission; no unverified AI output will be submitted.
-- The team followed the RP AI-use and academic-integrity instructions.

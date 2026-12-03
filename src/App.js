@@ -1,31 +1,44 @@
 import React, { useState } from 'react';
-import TimeScrubber from './components/TimeScrubber';
-import ParticipantSidebar from './components/ParticipantSidebar';
-import { mockEvents } from './data/MockEvents';
+import FloorplanStudioPage from './pages/FloorplanStudioPage';
+import { mockEvents, mockZones, mockBookings } from './data/mockEvents';
 
 function App() {
   const event = mockEvents[0];
-
+  const [bookings, setBookings] = useState(mockBookings);
   const [selectedHour, setSelectedHour] = useState(event.startHour);
-  const [selectedParticipantId, setSelectedParticipantId] = useState(null);
+
+  const eventZones = mockZones.filter(function (zone) {
+    return zone.eventId === event.id;
+  });
+  const eventBookings = bookings.filter(function (booking) {
+    return booking.eventId === event.id;
+  });
+
+  function handleAssignBooking(bookingId, zoneId) {
+    setBookings(function (currentBookings) {
+      return currentBookings.map(function (booking) {
+        if (booking.id !== bookingId) {
+          return booking;
+        }
+
+        return {
+          ...booking,
+          zoneId: zoneId === '' ? null : zoneId,
+          status: zoneId === '' ? 'pending' : 'assigned',
+        };
+      });
+    });
+  }
 
   return (
-    <div>
-      <TimeScrubber
-        selectedHour={selectedHour}
-        startHour={event.startHour}
-        endHour={event.endHour}
-        onHourChange={setSelectedHour}
-      />
-
-      <p>Selected hour: {selectedHour}</p>
-
-      <ParticipantSidebar
-        participants={event.bookings}
-        selectedParticipantId={selectedParticipantId}
-        onParticipantSelect={setSelectedParticipantId}
-      />
-    </div>
+    <FloorplanStudioPage
+      event={event}
+      zones={eventZones}
+      bookings={eventBookings}
+      selectedHour={selectedHour}
+      onHourChange={setSelectedHour}
+      onAssignBooking={handleAssignBooking}
+    />
   );
 }
 
