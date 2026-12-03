@@ -1,31 +1,223 @@
-.App {
+/* Page defaults */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f6fb;
+  color: #202536;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+/* Main dashboard */
+.app-shell {
+  min-height: 100vh;
+  padding: 28px;
+}
+
+.app-header {
+  margin: 0 auto 24px;
+  max-width: 1440px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.app-header p {
+  margin: 6px 0 0;
+  color: #697386;
+}
+
+/* Three summary cards */
+.studio-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1440px;
+  margin: 0 auto 20px;
+}
+
+.studio-stats-bar > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid #e5e9f2;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgb(28 39 60 / 5%);
+}
+
+.studio-stats-bar strong {
+  color: #5146d8;
+  font-size: 1.7rem;
+}
+
+.studio-stats-bar span {
+  color: #697386;
+  font-size: 0.9rem;
+}
+
+/* Main workspace: participant sidebar and content */
+.studio-workspace {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 20px;
+  max-width: 1440px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.participant-sidebar,
+.workspace-main > section {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e5e9f2;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgb(28 39 60 / 5%);
+}
+
+.participant-sidebar {
+  position: sticky;
+  top: 20px;
+}
+
+.participant-sidebar h2,
+.workspace-main h2 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.participant-sidebar > p {
+  margin: 0 0 16px;
+  color: #697386;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.participant-sidebar ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.participant-sidebar li button {
+  display: grid;
+  width: 100%;
+  gap: 5px;
+  padding: 12px;
+  color: #202536;
+  text-align: left;
+  background: #f8f9fd;
+  border: 1px solid #e5e9f2;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.participant-sidebar li button:hover {
+  background: #f0efff;
+  border-color: #b9b4f5;
+}
+
+.participant-sidebar li button[aria-pressed="true"] {
+  background: #eeedff;
+  border-color: #7167e8;
+  box-shadow: 0 0 0 2px rgb(81 70 216 / 12%);
+}
+
+/* Right side content */
+.workspace-main {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.time-scrubber {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e5e9f2;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgb(28 39 60 / 5%);
+}
+
+.time-scrubber label {
+  font-weight: 600;
+}
+
+.time-scrubber input {
+  width: 100%;
+  accent-color: #5146d8;
+}
+
+.conflict-inspector ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.conflict-inspector li {
+  padding: 12px;
+  background: #fff8e8;
+  border: 1px solid #f3d38b;
+  border-radius: 10px;
+}
+
+.conflict-inspector p {
+  margin: 4px 0;
+}
+
+/* Temporary center panel until FloorGrid is added */
+.floorplan-placeholder {
+  display: grid;
+  min-height: 320px;
+  place-items: center;
+  padding: 24px;
+  color: #697386;
   text-align: center;
+  background:
+    linear-gradient(#e9edf5 1px, transparent 1px),
+    linear-gradient(90deg, #e9edf5 1px, transparent 1px),
+    #fff;
+  background-size: 32px 32px;
+  border: 1px solid #e5e9f2;
+  border-radius: 14px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.floorplan-placeholder p {
+  max-width: 360px;
+  padding: 14px 18px;
+  background: rgb(255 255 255 / 94%);
+  border: 1px solid #e5e9f2;
+  border-radius: 10px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* Fit smaller screens */
+@media (max-width: 800px) {
+  .app-shell {
+    padding: 16px;
+  }
+
+  .studio-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .participant-sidebar {
+    position: static;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
+@media (max-width: 520px) {
+  .studio-stats-bar {
+    grid-template-columns: 1fr;
+  }
 }
 
 @keyframes App-logo-spin {

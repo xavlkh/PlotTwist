@@ -1,6 +1,5 @@
 import React from 'react';
 import './TimeScrubber.css';
-
 function TimeScrubber(props) {
     return (
         <div className="time-scrubber">

@@ -4,8 +4,7 @@ import ParticipantSidebar from './components/ParticipantSidebar';
 import StudioStatsBar from './components/StudioStatsBar';
 import ConflictInspector from './components/ConflictInspector';
 import { mockEvents } from './data/mockEvents';
-import { findConflicts } from './utils/conflictChecker';
-
+import './App.css';
 function App() {
   const event = mockEvents[0];
 
@@ -19,11 +18,6 @@ function App() {
     );
   });
 
-  const conflicts = findConflicts(
-    event.bookings,
-    event.zones,
-    selectedHour
-  );
 
   const activeCount = activeBookings.length;
 
@@ -31,36 +25,51 @@ function App() {
     return booking.zoneId === null;
   }).length;
 
-  const conflictCount = conflicts.length;
-
   return (
-    <div>
+    <div className="app-shell">
+      <header className="app-header">
+        <h1>{event.title}</h1>
+        <p>
+          {event.eventDate} · Manage bookings and booth assignments
+        </p>
+      </header>
+
       <StudioStatsBar
         activeCount={activeCount}
         unassignedCount={unassignedCount}
-        conflictCount={conflictCount}
       />
 
-      <TimeScrubber
-        selectedHour={selectedHour}
-        startHour={event.startHour}
-        endHour={event.endHour}
-        onHourChange={setSelectedHour}
-      />
+      <div className="studio-workspace">
+        <ParticipantSidebar
+          participants={activeBookings}
+          selectedParticipantId={selectedParticipantId}
+          onParticipantSelect={setSelectedParticipantId}
+        />
 
-      <p>
-        Selected hour: {selectedHour}:00
-      </p>
+        <main className="workspace-main">
+          <TimeScrubber
+            selectedHour={selectedHour}
+            startHour={event.startHour}
+            endHour={event.endHour}
+            onHourChange={setSelectedHour}
+          />
 
-      <ConflictInspector conflicts={conflicts} />
+          <section className="floorplan-placeholder">
+            <div>
+              <h2>Floorplan</h2>
+              <p>
+                The floorplan grid will appear here when FloorGrid and
+                ZoneTile are added.
+              </p>
+            </div>
+          </section>
 
-      <ParticipantSidebar
-        participants={activeBookings}
-        selectedParticipantId={selectedParticipantId}
-        onParticipantSelect={setSelectedParticipantId}
-      />
+          <section className="selected-time">
+            <p>Selected hour: {selectedHour}:00</p>
+          </section>
+
+        </main>
+      </div>
     </div>
-  );
-}
-
+)};
 export default App;
