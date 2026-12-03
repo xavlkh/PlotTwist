@@ -200,30 +200,36 @@ The Floorplan Studio covers the React, component, prop, state, list, and conditi
 
 ## Component tree
 
-**Partially implemented.** `FloorplanStudioPage`, `FloorGrid`, `ZoneTile`, `AssignmentPanel`, and `TimeScrubber` exist; the remaining components are planned. The tree below is the CA1 build target.
+**Partially implemented.** Only the Floorplan Studio is mounted today. `StudioStatsBar`, `ParticipantSidebar`, and `ConflictInspector` exist in `src/components/` but are not imported by any page, so they do not appear in the rendered tree.
+
+### Current tree
 
 ```text
-App (holds top-level state: events, activeEventId, zones, bookings, activeView, selectedHour)
-├── Navbar (props: activeView, setActiveView, activeEvent, events, onSelectEvent, conflictCount)
-│
-├── [View 1] FloorplanStudioPage
-│    ├── TimeScrubber (props: startHour, endHour, selectedHour, onHourChange)
-│    ├── FloorGrid (props: zones, bookings, selectedHour, conflictsByZone)
-│    │    └── ZoneTile (props: zone, activeBookings, conflict)
-│    ├── AssignmentPanel (props: bookings, zones, onAssignBooking)
-│    ├── StudioStatsBar (planned)
-│    └── ConflictInspector (planned; conflict reasons currently show on ZoneTile)
-│
-├── [View 2] RequestFormPage
-│    └── SpaceRequestForm (props: activeEvent, existingBookings, onAddBooking, onNavigateToStudio)
-│         └── TagSelector (props: availableTags, selectedTags, onToggleTag)
-│
-└── [View 3] ScheduleLookupPage
-     ├── ScheduleFilterBar (props: searchQuery, statusFilter, onSearchChange, onFilterChange)
-     ├── BookingTable / BookingList (props: filteredBookings, zones, onJumpToMap, onDeleteBooking)
-     │    └── BookingRow (props: booking, assignedZoneLabel, status, onJumpToMap, onDelete)
-     └── EmptyStateNotice (conditional: shown when filteredBookings.length === 0)
+App (state: bookings, selectedHour; event = mockEvents[0])
+└── FloorplanStudioPage (props: event, zones, bookings, selectedHour, onHourChange, onAssignBooking)
+     ├── TimeScrubber (props: startHour, endHour, selectedHour, onHourChange)
+     ├── FloorGrid (props: zones, bookings, selectedHour, conflictsByZone, cols)
+     │    └── ZoneTile (props: zone, activeBookings, conflict)
+     └── AssignmentPanel (props: bookings, selectedHour, zones, onAssignBooking)
 ```
+
+### Planned tree (not mounted)
+
+```text
+Navbar (props: activeView, setActiveView, activeEvent, events, onSelectEvent, conflictCount)
+
+[View 2] RequestFormPage
+└── SpaceRequestForm (props: activeEvent, existingBookings, onAddBooking, onNavigateToStudio)
+     └── TagSelector (props: availableTags, selectedTags, onToggleTag)
+
+[View 3] ScheduleLookupPage
+├── ScheduleFilterBar (props: searchQuery, statusFilter, onSearchChange, onFilterChange)
+├── BookingTable / BookingList (props: filteredBookings, zones, onJumpToMap, onDeleteBooking)
+│    └── BookingRow (props: booking, assignedZoneLabel, status, onJumpToMap, onDelete)
+└── EmptyStateNotice (conditional: shown when filteredBookings.length === 0)
+```
+
+**Existing but unused:** `StudioStatsBar`, `ParticipantSidebar`, and `ConflictInspector`. `ConflictInspector` expects an array of conflicts, but `checkConflicts` returns `{ byZone, deadZones }`, so it needs adapting before it can be mounted.
 
 ---
 
