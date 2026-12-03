@@ -3,12 +3,12 @@ import React from 'react';
 function ParticipantSidebar(props) {
     let participantContent;
 
-    if (!props.participants || props.participants.length === 0) {
+    if (!props.bookings || props.bookings.length === 0) {
         participantContent = <p>No participants available.</p>;
     } else {
         participantContent = (
         <ul>
-            {props.participants.map(function (participant) {
+            {props.bookings.map(function (participant) {
             let participantName = participant.id;
 
             if (
@@ -50,6 +50,22 @@ function ParticipantSidebar(props) {
                     <span>{participantName}</span>
                     <span>Assignment: {assignmentStatus}</span>
                 </button>
+                <select
+                value={participant.zoneId || ''}
+                onChange={function (event) {
+                    props.onAssign(participant.id, event.target.value);
+                }}
+                >
+                <option value="">Unassigned</option>
+
+                {props.zones.map(function (zone) {
+                    return (
+                    <option key={zone.id} value={zone.id}>
+                        {zone.label}
+                    </option>
+                    );
+                })}
+                </select>
                 </li>
             );
             })}

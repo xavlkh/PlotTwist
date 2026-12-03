@@ -9,15 +9,30 @@ function App() {
   const event = mockEvents[0];
 
   const [selectedHour, setSelectedHour] = useState(event.startHour);
-  const [selectedParticipantId, setSelectedParticipantId] = useState(null);
+  const [bookings, setBookings] = useState(event.bookings);
 
-  const activeBookings = event.bookings.filter(function (booking) {
-    return (
-      booking.startHour <= selectedHour &&
-      booking.endHour > selectedHour
-    );
-  });
+  const activeBookings = bookings.filter(function (booking) {
+  return (
+    booking.startHour <= selectedHour &&
+    booking.endHour > selectedHour
+  );
+});
 
+  function handleAssign(bookingId, zoneId) {
+    const updatedBookings = bookings.map(function (booking) {
+      if (booking.id === bookingId) {
+        return {
+          ...booking,
+          zoneId: zoneId || null,
+          status: zoneId ? 'assigned' : 'pending',
+        };
+      }
+
+      return booking;
+    });
+
+    setBookings(updatedBookings);
+  }
 
   const activeCount = activeBookings.length;
 
@@ -35,15 +50,16 @@ function App() {
       </header>
 
       <StudioStatsBar
+        conflictCount={0}
         activeCount={activeCount}
         unassignedCount={unassignedCount}
       />
 
       <div className="studio-workspace">
         <ParticipantSidebar
-          participants={activeBookings}
-          selectedParticipantId={selectedParticipantId}
-          onParticipantSelect={setSelectedParticipantId}
+          bookings={bookings}
+          zones={event.zones}
+          onAssign={handleAssign}
         />
 
         <main className="workspace-main">
@@ -64,9 +80,6 @@ function App() {
             </div>
           </section>
 
-          <section className="selected-time">
-            <p>Selected hour: {selectedHour}:00</p>
-          </section>
 
         </main>
       </div>
