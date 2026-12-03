@@ -5,7 +5,6 @@ import AssignmentPanel from '../components/AssignmentPanel';
 import {
   checkConflicts,
   formatHour,
-  isBookingActiveAtHour,
 } from '../utils/conflictChecker';
 import '../styles/FloorplanStudioPage.css';
 
@@ -15,10 +14,6 @@ function FloorplanStudioPage(props) {
     props.bookings,
     props.selectedHour
   );
-  const activeBookings = props.bookings.filter(function (booking) {
-    return isBookingActiveAtHour(booking, props.selectedHour);
-  });
-
   return (
     <main className="studio-page">
       <header className="studio-header">
@@ -78,7 +73,8 @@ function FloorplanStudioPage(props) {
         </section>
 
         <AssignmentPanel
-          bookings={activeBookings}
+          bookings={props.bookings}
+          selectedHour={props.selectedHour}
           zones={props.zones}
           onAssignBooking={props.onAssignBooking}
         />
