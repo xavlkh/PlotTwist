@@ -285,7 +285,7 @@ _(Edit rows to match 2 or 3 students and replace bracketed fields with actual fi
 | :--------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------- |
 | [Student 1 Name (StudentID)] | **Floorplan Studio & Rule Engine (planned):** Will build the 2D `FloorGrid`, `ZoneTile` conditional conflict glows, and spatial/time-overlap validation logic (`requires`, `spreadTag`, `drawLevel`, Manhattan neighbor checks). | `src/pages/FloorplanStudioPage.jsx`, `src/components/FloorGrid.jsx`, `src/components/ZoneTile.jsx`, `src/utils/conflictChecker.js`                      | `[commit pending]` |
 | [Student 2 Name (StudentID)] | **Time Scrubber & Assignment Controls (planned):** Will build the `TimeScrubber` range slider, `ParticipantSidebar` click-to-assign queue, `ConflictInspector` explanations, and `StudioStatsBar`.                               | `src/components/TimeScrubber.jsx`, `src/components/ParticipantSidebar.jsx`, `src/components/ConflictInspector.jsx`, `src/components/StudioStatsBar.jsx` | `[commit pending]` |
-| [Student 3 Name (StudentID)] | **Request Intake, Schedule Lookup & Mock Presets (planned):** Will build `SpaceRequestForm` with inline validation/feedback, `ScheduleLookupPage` search/filter/empty states, `Navbar`, and `mockEvents.js` presets.             | `src/components/Navbar.jsx`, `src/components/SpaceRequestForm.jsx`, `src/pages/ScheduleLookupPage.jsx`, `src/data/mockEvents.js`                        | `[commit pending]` |
+| [Student 3 Chan Jia Xi Joshua (25045878)] | **Request Intake, Schedule Lookup & Mock Presets (planned):** Will build `SpaceRequestForm` with inline validation/feedback, `ScheduleLookupPage` search/filter/empty states, `Navbar`, and `mockEvents.js` presets.             | `src/components/Navbar.jsx`, `src/components/SpaceRequestForm.jsx`, `src/pages/ScheduleLookupPage.jsx`, `src/data/mockEvents.js`                        | `[commit pending]` |
 
 The target file paths and `[commit pending]` markers must be replaced with actual files and commit hashes before submission.
 
@@ -297,7 +297,7 @@ Every row must name at least one page, component, or feature, one file, and one 
 | :--------------------------- | :------------------------------ | :----------------------------- |
 | [Student 1 Name (StudentID)] | `[Video link]`                  | `[What changed and why]`       |
 | [Student 2 Name (StudentID)] | `[Video link]`                  | `[What changed and why]`       |
-| [Student 3 Name (StudentID)] | `[Video link]`                  | `[What changed and why]`       |
+| [Student 3 Chan Jia Xi Joshua (StudentID)] | `[Video link]`                  | `[What changed and why]`       |
 
 Each video explains one component or function the student wrote, in their own words, and points to the file listed in the ownership table.
 
