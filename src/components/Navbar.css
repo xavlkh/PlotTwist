@@ -1,0 +1,78 @@
+.app-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid #e5e9f2;
+  background: #ffffff;
+}
+
+.app-navbar__inner {
+  max-width: 1440px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) auto minmax(140px, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.app-navbar__brand {
+  color: #202536;
+  font-size: 1.2rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.app-navbar__links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.app-navbar__link {
+  border: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: transparent;
+  color: #697386;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.app-navbar__link:hover,
+.app-navbar__link--active {
+  background: #f1efff;
+  color: #5146d8;
+}
+
+.app-navbar__event {
+  justify-self: end;
+  max-width: 220px;
+  overflow: hidden;
+  color: #697386;
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .app-navbar__inner {
+    grid-template-columns: 1fr auto;
+    padding: 10px 16px;
+  }
+
+  .app-navbar__links {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .app-navbar__event {
+    max-width: 180px;
+  }
+}
