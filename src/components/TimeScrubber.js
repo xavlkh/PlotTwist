@@ -1,5 +1,5 @@
 import React from 'react';
-import './TimeScrubber.css';
+import '../styles/TimeScrubber.css';
 
 function TimeScrubber(props) {
     return (

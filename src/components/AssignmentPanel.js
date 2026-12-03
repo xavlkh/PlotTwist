@@ -1,6 +1,6 @@
 import React from 'react';
 import { formatHour } from '../utils/conflictChecker';
-import './AssignmentPanel.css';
+import '../styles/AssignmentPanel.css';
 
 function AssignmentPanel(props) {
   return (

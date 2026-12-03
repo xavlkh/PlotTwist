@@ -1,5 +1,5 @@
 import React from 'react';
-import './ZoneTile.css';
+import '../styles/ZoneTile.css';
 
 const TRAIT_LABELS = {
   hasPower: 'Power',

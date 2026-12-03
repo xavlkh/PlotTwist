@@ -1,7 +1,7 @@
 import React from 'react';
 import ZoneTile from './ZoneTile';
 import { isBookingActiveAtHour } from '../utils/conflictChecker';
-import './FloorGrid.css';
+import '../styles/FloorGrid.css';
 
 function FloorGrid(props) {
   const sortedZones = props.zones.slice().sort(function (zoneA, zoneB) {

@@ -4,10 +4,11 @@
   gap: 6px;
   min-height: 168px;
   padding: 14px;
-  border: 1px solid #d7dee7;
+  border: 1px solid #e5e9f2;
   border-radius: 12px;
   background: #ffffff;
-  color: #17212b;
+  color: #202536;
+  box-shadow: 0 1px 3px rgb(28 39 60 / 4%);
 }
 
 .zone-tile--red {
@@ -55,7 +56,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: #627181;
+  color: #697386;
 }
 
 .zone-tile__bookings {
@@ -73,13 +74,13 @@
 
 .zone-tile__empty {
   font-size: 0.86rem;
-  color: #5b6b7b;
+  color: #697386;
 }
 
 .zone-tile__traits {
   margin-top: auto;
   font-size: 0.72rem;
-  color: #627181;
+  color: #697386;
 }
 
 .zone-tile__reason {

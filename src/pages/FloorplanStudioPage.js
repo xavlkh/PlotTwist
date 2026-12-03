@@ -7,7 +7,7 @@ import {
   formatHour,
   isBookingActiveAtHour,
 } from '../utils/conflictChecker';
-import './FloorplanStudioPage.css';
+import '../styles/FloorplanStudioPage.css';
 
 function FloorplanStudioPage(props) {
   const conflicts = checkConflicts(

@@ -3,14 +3,15 @@
   align-items: center;
   gap: 16px;
   margin-top: 18px;
-  padding: 14px 16px;
-  border: 1px solid #d7dee7;
+  padding: 16px 20px;
+  border: 1px solid #e5e9f2;
   border-radius: 14px;
-  background: #fbfcfd;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgb(28 39 60 / 5%);
 }
 
 .time-scrubber label {
-  color: #334155;
+  color: #202536;
   font-size: 0.82rem;
   font-weight: 600;
   white-space: nowrap;
@@ -19,7 +20,7 @@
 .time-scrubber input {
   flex: 1;
   min-width: 0;
-  accent-color: #2563eb;
+  accent-color: #5146d8;
 }
 
 @media (max-width: 620px) {
