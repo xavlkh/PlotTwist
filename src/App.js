@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import FloorplanStudioPage from './pages/FloorplanStudioPage';
 import { mockEvents, mockZones, mockBookings } from './data/mockEvents';
-import './App.css';
+import './styles/App.css';
 import Navbar from './components/Navbar';
 import ScheduleLookupPage from './pages/ScheduleLookupPage';
 import SpaceRequestForm from './components/SpaceRequestForm';

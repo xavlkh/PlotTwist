@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import SpaceRequestForm from './SpaceRequestForm';
+import SpaceRequestForm from '../components/SpaceRequestForm';
 import { mockEvents } from '../data/mockEvents';
 
 const event = mockEvents[0];

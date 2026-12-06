@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import FloorplanStudioPage from './FloorplanStudioPage';
+import FloorplanStudioPage from '../pages/FloorplanStudioPage';
 import { mockEvents, mockZones, mockBookings } from '../data/mockEvents';
 
 const event = mockEvents[0];

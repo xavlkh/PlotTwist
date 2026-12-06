@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import App from './App';
+import App from '../App';
 
 test('renders the Floorplan Studio heading', () => {
   render(<App />);

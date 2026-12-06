@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import './SpaceRequestForm.css';
+import '../styles/SpaceRequestForm.css';
 
 function SpaceRequestForm(props) {
     const [title, setTitle] = useState('');

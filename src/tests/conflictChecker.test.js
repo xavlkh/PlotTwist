@@ -1,4 +1,4 @@
-import { checkConflicts } from './conflictChecker';
+import { checkConflicts } from '../utils/conflictChecker';
 import { mockZones, mockBookings } from '../data/mockEvents';
 
 const ccaZones = mockZones.filter(function (zone) {

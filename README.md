@@ -75,11 +75,12 @@ src/
 ├── data/
 │   ├── mockEvents.js      # 2 event presets, 24 zones, 20 bookings
 │   └── mockEntities.js    # CA2 entity field lists
-├── styles/                # stylesheets for the floorplan components and pages
+├── styles/                # all stylesheets, including App, index, and components
+├── tests/                 # Jest and React Testing Library suites
 └── utils/                 # conflictChecker.js, timingColors.js
 ```
 
-`Navbar.css` and `SpaceRequestForm.css` sit beside their components. `StudioStatsBar.js` is tracked but not mounted; see the component tree.
+Every stylesheet lives in `src/styles`. `StudioStatsBar.js` is tracked but not mounted; see the component tree.
 
 ---
 
