@@ -11,7 +11,7 @@
 
 ---
 
-> **Prototype status:** CA1 is in progress. The mock data, conflict engine, and Floorplan Studio grid are built; the Request Form and Schedule Lookup views, screenshots, and evidence are still planned. The [submission checklist](#ca1-submission-checklist) records what is done; do not treat planned items as finished.
+> **Prototype status:** The CA1 build is complete. The event presets, conflict engine, Floorplan Studio, Schedule Lookup, and Space Request Form are implemented, and the production build and Jest suite pass. Remaining work is the final submission zip and the separate video zip. Code-explanation videos are submitted separately in their own zip. The [submission checklist](#ca1-submission-checklist) records the exact status.
 
 ## Contents
 
@@ -34,20 +34,21 @@
 - **Node.js** 22 LTS or newer
 - **npm** 10 or newer (bundled with Node.js)
 
-This project is tested on Node 26.13.1 and npm 12.2.3.
+This project is tested on Node 26.14.0 and npm 12.2.3.
 
 ### Local Development Setup
 
 ```bash
 git clone https://github.com/xavlkh/PlotTwist
-cd plottwist
+cd PlotTwist
 npm install
 npm start
 ```
 
 - `npm start` runs the Create React App development server at `http://localhost:3000`.
-- The planned CA1 floorplan is desktop-first; when it is built, use a browser window at least 1280 px wide so the full floorplan stays readable.
+- The layout is desktop-first; use a browser window at least 1280 px wide so the full floorplan stays readable.
 - `npm test` runs Jest and React Testing Library in watch mode.
+- `npm test -- --watchAll=false` runs the suite once, as used before submission.
 
 ### Available scripts
 
@@ -58,20 +59,27 @@ npm start
 | `npm run build` | Create an optimized production build in `build/`.                 |
 | `npm run eject` | Copy CRA configuration into the project. Do not run this for CA1. |
 
-### Target project structure
+### GitHub Pages deployment
+
+`npm run build` produces `build/` with asset paths under `/PlotTwist`, set by the `homepage` field in `package.json`. Publish the contents of `build/` with your preferred GitHub Pages setup.
+
+### Project structure
 
 ```text
 src/
-├── App.js                 # top-level state and view switching
-├── components/            # Navbar, TimeScrubber, FloorGrid, ZoneTile, ...
-├── pages/                 # FloorplanStudioPage, RequestFormPage, ScheduleLookupPage
+├── App.js                 # active event, bookings, selected hour, current view
+├── index.js               # Create React App entry point
+├── components/            # Navbar, TimeScrubber, FloorGrid, ZoneTile,
+│                          # AssignmentPanel, SpaceRequestForm, StudioStatsBar
+├── pages/                 # FloorplanStudioPage, ScheduleLookupPage
 ├── data/
-│   ├── mockEvents.js      # event presets, zones, bookings
+│   ├── mockEvents.js      # 2 event presets, 24 zones, 20 bookings
 │   └── mockEntities.js    # CA2 entity field lists
-└── utils/conflictChecker.js
+├── styles/                # stylesheets for the floorplan components and pages
+└── utils/                 # conflictChecker.js, timingColors.js
 ```
 
-These paths are the target layout for the CA1 build; check the repository before assuming a file exists.
+`Navbar.css` and `SpaceRequestForm.css` sit beside their components. `StudioStatsBar.js` is tracked but not mounted; see the component tree.
 
 ---
 
@@ -90,7 +98,7 @@ Organizers of school CCA fairs, open houses, pop-up markets, book conventions, a
 
 ### Real-World Research Context
 
-- **Tool Gap:** IMARC's 2026 event management software report puts SMEs at 44.6% of the market by organization size and notes that the segment remains underpenetrated, with many small organizers still relying on manual processes and generic tools such as spreadsheets and email. Forrester's Q1 2024 B2B events survey, summarized by Hotel Online, also found that 73% of event teams use between one and five event technology solutions, so schedules, floorplans, and messages often sit in separate tools.
+- **Tool Gap:** IMARC's 2026 report values the global event management software market at USD 7.2 billion in 2025 and projects USD 14.7 billion by 2034. By organization size, large enterprises hold about 55.3% of the 2025 market, leaving SMEs as the remaining share; many small organizers still rely on manual processes and generic tools such as spreadsheets and email. Forrester's Q1 2024 B2B events survey, summarized by Hotel Online, also found that 73% of event teams use between one and five event technology solutions, so schedules, floorplans, and messages often sit in separate tools.
 - **Pricing Barrier:** Commercial floorplan platforms are priced for venues and professional show organizers. As of 29 November 2026, `ExpoFP` lists DIY plans from $149/month and managed plans at $990, $1,500, or $2,100 for up to 100 booths; `Map D` lists Booth Sales at $1,250 per event and Booth Plus from $3,499; `Cvent Social Tables` lists $49 to $320/month with a 12-month commitment; and `Skedda` lists $99 to $199/month per space on its EMEA and APAC plans, billed annually. These prices are out of reach for student clubs and small community events. Our review of their public feature pages suggests they do not combine hourly shift scrubbing with configurable neighbor-compatibility rules.
 - **Local Relevance:** Large Singapore venues plan power before build-up. The Sands Expo service manual requires booth layout plans to show power supply points and the estimated electrical load, caps noise at 75 dB(A), and requires aisles of at least 2.5 m (3 m for public exhibitions). Smaller events face the same constraints at a tighter scale: Singapore Art Book Fair booths can be as small as 120 x 150 cm with a 120 x 60 cm table, so a late change to one booth can affect the space beside it. A static plan does not carry hourly occupancy or tag compatibility, so the team has to reconcile the plan by hand on site.
 
@@ -98,138 +106,123 @@ Organizers of school CCA fairs, open houses, pop-up markets, book conventions, a
 
 | Claim                                                                                                                                                     | Source                                                                                 | Link                                                                                                                                                                             |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SMEs account for 44.6% of the event management software market by organization size, and many still rely on spreadsheets and email                        | IMARC Group, Event Management Software Market 2026-2034                                | [IMARC report](https://www.imarcgroup.com/event-management-software-market)                                                                                                      |
+| The event management software market was USD 7.2 billion in 2025 and is projected to reach USD 14.7 billion by 2034; large enterprises hold 55.3% of the 2025 market by organization size | IMARC Group report (February 2026), via Research and Markets                          | [Research and Markets listing](https://www.researchandmarkets.com/reports/5946466/event-management-software-market-size-share)                                                    |
 | 73% of event teams use between one and five event technology solutions                                                                                    | Forrester Q1 2024 State of B2B Events Survey, summarized by Hotel Online (25 Mar 2025) | [Hotel Online summary](https://www.hotel-online.com/news/five-key-trends-shaping-venue-and-event-management-in-2025-and-beyond)                                                  |
 | Exhibition layout plans must show power points and electrical load, aisles must be at least 2.5 m (3 m for public shows), and noise is capped at 75 dB(A) | Sands Expo and Convention Centre Service Manual, Sections 1 and 5.7                    | [Service manual PDF](https://www.isuog.org/static/uploaded/c9058f82-71dc-45e5-a22e52271ca1d57d.pdf)                                                                              |
 | Singapore Art Book Fair booths can be as small as 120 x 150 cm with a 120 x 60 cm table                                                                   | Singapore Art Book Fair 2025 exhibitor FAQ                                             | [SGABF exhibitor FAQ](https://singaporeartbookfair.org/SGABF2025-FAQ-General-Questions)                                                                                          |
 | ExpoFP, Map D, Cvent Social Tables, and Skedda pricing and feature pages                                                                                  | Vendor pricing pages, checked 29 Nov 2026                                              | [ExpoFP](https://expofp.com/pricing), [Map D](https://mapdevents.com/pricing/), [Social Tables](https://www.socialtables.com/pricing/), [Skedda](https://www.skedda.com/pricing) |
 
-All links checked 29 November 2026. Vendor prices change, so recheck them before submission.
+Research links were checked on 29 November 2026, and the IMARC replacement was checked on 7 December 2026. Vendor prices change, so recheck them before submission.
 
 ### Target users and needs
 
-| User                                                           | Responsibilities                                                           | Needs                                                                                  | Where the app will help                               |
+| User                                                           | Responsibilities                                                           | Needs                                                                                  | Where the app helps                                   |
 | :------------------------------------------------------------- | :------------------------------------------------------------------------- | :------------------------------------------------------------------------------------- | :---------------------------------------------------- |
-| Primary: organizer (CCA IC, student council, fair coordinator) | Lays out zones, reviews requests, resolves clashes, manages shift handover | A live 2D map, clear conflict reasons, hourly scrubbing, one source of truth           | Floorplan Studio, Conflict Inspector, Schedule Lookup |
-| Secondary: participant (club, vendor, author, student team)    | Submits space and utility needs, checks the assigned slot                  | A validated intake form, a clear confirmation, a way to find the map at the right hour | Request Form, Schedule Lookup, Jump to Hour           |
+| Primary: organizer (CCA IC, student council, fair coordinator) | Lays out zones, reviews requests, resolves clashes, manages shift handover | A live 2D map, clear conflict reasons, hourly scrubbing, one source of truth           | Floorplan Studio, Schedule Lookup                    |
+| Secondary: participant (club, vendor, author, student team)    | Submits space and utility needs, checks the assigned slot                  | A validated intake form, a clear confirmation, a way to find the map at the right hour | Space Request Form, Schedule Lookup, Jump to Hour    |
 
 ### Why a Web App Is Suitable
 
-A desktop-first React + Node.js web application will replace scattered messages and static spreadsheets with a single live source of truth, enabling interactive 2D grid rendering, instant rule validation, hourly time scrubbing, and (in CA2) multi-user role-based intake, persistent storage, and shareable live read-only links.
+A desktop-first React + Node.js web application replaces scattered messages and static spreadsheets with a single live source of truth, enabling interactive 2D grid rendering, instant rule validation, and hourly time scrubbing. CA2 adds multi-user role-based intake, persistent storage, and shareable live read-only links.
 
 ---
 
 ## Features and views
 
-### Planned CA1 features
+### CA1 features
 
-The Floorplan Studio is built; the Request Form and Schedule Lookup views are still planned. The table below is the CA1 build target.
+All three views are implemented. The table describes current behaviour.
 
-| Feature               | What the user will do                          | What the app will show                      |
-| :-------------------- | :--------------------------------------------- | :------------------------------------------ |
-| Multi-preset switcher | Switches between CCA Fair and Book Convention  | Different zones, traits, and bookings       |
-| 2D CSS-grid floorplan | Scans zones and reads current assignments      | Traits, current assignments, conflict glow  |
-| Rule engine           | Assigns or moves a participant                | Red, amber, or blue reason for each flag    |
-| Time scrubber         | Drags from 09:00 to 21:00                      | Occupancy and overlaps at the selected hour |
-| Booth dropdowns       | Chooses a booth for each participant           | Assign, move, or unassign                   |
-| Request form          | Enters details, tags, and a time window        | Inline errors, success banner, new booking  |
-| Schedule lookup       | Searches, filters, and jumps to an hour        | Status, empty state, map jump               |
+| Feature               | What the user does                                                         | What the app shows                                                                      |
+| :-------------------- | :------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- |
+| Multi-preset switcher | Selects CCA Fair or Book Convention in the navbar                          | The active event's zones, traits, and bookings; the selected hour resets to 09:00       |
+| 2D CSS-grid floorplan | Reads the grid as the hour or an assignment changes                        | 12 booths with area, traits, active bookings, and red/amber conflict glows              |
+| Rule engine           | Assigns, moves, or unassigns a participant                                 | Hard-clash and neighbour-clash reasons on tiles, plus a blue dead-zone notice            |
+| Time scrubber         | Drags from 09:00 to 21:00                                                  | Occupancy, overlaps, and dead zones at the selected hour                                |
+| Booth dropdowns       | Uses Active / All / Unassigned and the trait filter, then chooses a booth  | Assign, move, or unassign; zones missing a requirement are disabled                     |
+| Request form          | Enters a title, category, requirements, tags, draw level, time, and notes  | Inline errors, success banner, and a new unassigned booking                             |
+| Schedule lookup       | Searches, sorts, filters, deletes, or jumps to an hour                     | Status and draw-level filters, empty state, delete action, and Jump to Hour             |
 
-### Planned conflict rules
+### Conflict rules
 
-| Rule           | Trigger                                                                                                                        | Visual      | What the organizer will see                                           |
-| :------------- | :----------------------------------------------------------------------------------------------------------------------------- | :---------- | :-------------------------------------------------------------------- |
-| Hard clash     | Missing required trait, or two bookings overlap on the same zone at the selected hour                                          | Red tile    | "Needs power; this zone has no outlet" or "Double-booked 14:00-16:00" |
-| Neighbor clash | Orthogonally adjacent zones share a conflicting `spreadTag`; distance is `Math.abs(rowA - rowB) + Math.abs(colA - colB) === 1` | Amber tile  | "Loud next to Quiet" or "Two HighQueue tables side by side"           |
-| Dead zone      | A section has no `Anchor` draw or an unbalanced mix                                                                            | Blue notice | "Back corner has no anchor draw"                                      |
+| Rule           | Trigger                                                                                                                        | Visual      | What the organizer sees                                                |
+| :------------- | :----------------------------------------------------------------------------------------------------------------------------- | :---------- | :--------------------------------------------------------------------- |
+| Hard clash     | Missing required trait, or two bookings overlap on the same zone at the selected hour                                          | Red tile    | "Missing required trait for Makerspace Demo: hasPower, wideAisle" or "Double-booked 14:00-16:00" |
+| Neighbor clash | Orthogonally adjacent zones share a conflicting `spreadTag`; distance is `Math.abs(rowA - rowB) + Math.abs(colA - colB) === 1` | Amber tile  | "Loud next to Quiet" or "Two HighQueue tables side by side"            |
+| Dead zone      | No active `Anchor` booking in an area at the selected hour                                                                     | Blue notice | "Dead zone: Back Corner has no Anchor draw at 14:00."                  |
 
-**Key terms:** `spreadTag` is a compatibility label such as Loud, Quiet, or HighQueue; `drawLevel` is Anchor, Standard, or Quiet; an Anchor is a strong draw; a dead zone has no Anchor draw. `hasPower` and `wideAisle` are physical zone traits.
+**Key terms:** `spreadTag` is a compatibility label such as Loud, Quiet, or HighQueue; `drawLevel` is Anchor, Standard, or Quiet; an Anchor is a strong draw. A dead zone is **area-level**: zones are grouped by `areaName`, and an area is alive only while at least one active booking has `drawLevel: "Anchor"`. Occupied Standard or Quiet booths do not clear it. `hasPower`, `wideAisle`, and `corner` are physical zone traits.
 
-### Page / View Structure & Intended Navigation Flow
+### Page / View Structure and Navigation Flow
 
-_(The CA1 build will use state-based view switching via `<Navbar />`; CA2 will upgrade these views into React Router URLs. The paths in parentheses are the planned CA2 routes.)_
+_(The CA1 build uses state-based view switching via `<Navbar />`; CA2 will upgrade these views into React Router URLs. The paths in parentheses are the planned CA2 routes.)_
 
 ```text
-[Top Navigation Bar]
+[Navbar]
+ ├── Event picker (CCA Fair / Book Convention)
+ │
  ├── View 1: Floorplan Studio (/events/:id/floorplan)
- │     ├── Switch Event Preset (CCA Fair / Book Convention)
- │     ├── Scrub Time Slider (09:00 – 21:00)
- │     ├── Choose a Booth for Each Participant (Assign / Move / Unassign)
- │     └── Inspect Conflict Reasons on the Tiles
+ │     ├── Scrub Time Slider (09:00-21:00)
+ │     ├── Choose a Booth for Each Participant (Active / All / Unassigned + trait filter)
+ │     └── Inspect Conflict Reasons on Tiles and the Dead-Zone Notice
  │
- ├── View 2: Submit Space Request (/events/:id/request)
- │     ├── Fill Participant Details, Time Slot, & Requirement Tags
- │     ├── Client-Side Validation & Feedback Banner
- │     └── Quick Action: "View Request in Floorplan Studio"
+ ├── View 2: Schedule & Lookup (/events/:id/schedule)
+ │     ├── Search, Sort, and Filter Bookings (Status / Draw Level)
+ │     ├── Empty / No-Result State
+ │     └── Quick Actions: Jump to Hour on Map, Delete Booking
  │
- └── View 3: Schedule & Lookup (/events/:id/schedule)
-       ├── Search & Filter Bookings (Status / Tag / Hour)
-       ├── Empty / No-Result State Handling
-       └── Quick Action: "Jump to Hour on Map" (navigates back to View 1 at booking.startHour)
+ └── View 3: Submit Space Request (/events/:id/request)
+       ├── Title, Category, Requirements, Spread Tag, Draw Level, Time Window, Notes
+       └── Client-Side Validation and Success Banner
 ```
 
-### Planned demo path (after the CA1 build is complete)
+### Demo path
 
-Run this only after the three views are implemented; it does not describe the current CRA starter.
+1. Open Floorplan Studio. Switch from CCA Fair to Book Convention; the zones, traits, and bookings change and the hour resets to 09:00.
+2. Scrub to 14:00. Point out B1 double-booked (Robotics Club and Coding Club) and B6/B7 flagged amber for Loud next to Quiet.
+3. Point out B9 flagged red because Makerspace Demo needs power and a wide aisle. The Back Corner dead-zone notice sits below the grid.
+4. Move Coding Club from B1 to B2 to clear the double-booking and create a HighQueue neighbour clash; the amber reason updates immediately.
+5. Open Space Request Form. Fill the required fields, submit with the end hour equal to the start hour, then fix the time and submit.
+6. Open Schedule Lookup, filter Status to Conflict, and use Jump to hour on a row.
 
-1. Open Floorplan Studio and switch from CCA Fair to Book Convention. Point out the trait icons.
-2. Choose a booth without `hasPower` for a participant that requires power. Show the red reason.
-3. Assign two incompatible `spreadTag` participants to adjacent zones. Show the amber reason.
-4. Scrub to 14:00. Show the seeded double-booking.
-5. Submit a request with `endHour <= startHour`. Show the inline error, fix it, and submit.
-6. Open Schedule, filter to Conflicts, and use Jump to Hour.
+### CA1 requirements coverage
 
-### Planned CA1 requirements coverage
+All rows are demonstrated in the current build.
 
-The Floorplan Studio covers the React, component, prop, state, list, and conditional-rendering rows. The request form and schedule rows are still planned.
-
-| CA1 requirement                  | Planned demonstration in the CA1 build                                      |
-| :------------------------------- | :-------------------------------------------------------------------------- |
-| React and JavaScript             | Entire app; no TypeScript or backend in CA1                                 |
-| Multiple meaningful views        | Floorplan Studio, Request Form, Schedule Lookup                             |
-| Clear component responsibilities | Component tree; each component has one job                                  |
-| Props between components         | `App` passes zones, bookings, and handlers to pages and children            |
-| State for changing data          | `bookings`, `selectedHour`, `activeView`, form fields, filters              |
-| Form with validation             | `SpaceRequestForm` checks required fields, time order, and duplicate titles |
-| List from an array of objects    | Floorplan zones, participant cards, booking rows                            |
-| Conditional rendering            | Conflict glows, empty states, validation messages, selected states          |
-| Each student owns work           | Team ownership table                                                        |
+| CA1 requirement                  | Where it is demonstrated                                                        |
+| :------------------------------- | :------------------------------------------------------------------------------ |
+| React and JavaScript             | Entire app; no TypeScript or backend in CA1                                     |
+| Multiple meaningful views        | Floorplan Studio, Schedule Lookup, Space Request Form, switched by `Navbar`     |
+| Clear component responsibilities | Component tree; each component has one job                                      |
+| Props between components         | `App` passes event, zones, bookings, and handlers to pages and children         |
+| State for changing data          | `activeEventId`, `bookings`, `selectedHour`, `currentView`, filters, form fields |
+| Form with validation             | `SpaceRequestForm` checks required fields, duplicate titles, time order, and event-hour bounds |
+| List from an array of objects    | Floorplan zones, assignment rows, schedule rows                                  |
+| Conditional rendering            | Conflict glows, dead-zone notice, empty states, validation messages, success banner |
+| Each student owns work           | Team ownership table                                                            |
 | Mock data maps to CA2            | `mockEvents`, `mockZones`, `mockBookings` use the Events, Zones, Bookings fields |
 
 ---
 
 ## Component tree
 
-**Partially implemented.** Only the Floorplan Studio is mounted today. `StudioStatsBar`, `ParticipantSidebar`, and `ConflictInspector` exist in `src/components/` but are not imported by any page, so they do not appear in the rendered tree.
-
-### Current tree
+**Current tree.** `Navbar` switches between three state-based views and contains the event picker; each view receives only the active event's data.
 
 ```text
-App (state: bookings, selectedHour; event = mockEvents[0])
-└── FloorplanStudioPage (props: event, zones, bookings, selectedHour, onHourChange, onAssignBooking)
-     ├── TimeScrubber (props: startHour, endHour, selectedHour, onHourChange)
-     ├── FloorGrid (props: zones, bookings, selectedHour, conflictsByZone, cols)
-     │    └── ZoneTile (props: zone, activeBookings, conflict)
-     └── AssignmentPanel (props: bookings, selectedHour, zones, onAssignBooking)
+App (state: activeEventId, bookings, selectedHour, currentView)
+├── Navbar (props: events, activeEventId, activeView, onSelectEvent, onNavigate)
+├── [View 1] FloorplanStudioPage (props: event, zones, bookings, selectedHour, onHourChange, onAssignBooking)
+│    ├── TimeScrubber (props: startHour, endHour, selectedHour, onHourChange)
+│    ├── FloorGrid (props: zones, bookings, selectedHour, conflictsByZone, cols)
+│    │    └── ZoneTile (props: zone, activeBookings, conflict)
+│    └── AssignmentPanel (props: bookings, selectedHour, zones, onAssignBooking)
+├── [View 2] ScheduleLookupPage (props: event, bookings, zones, onJumpToMap, onDeleteBooking)
+└── [View 3] SpaceRequestForm (props: activeEvent, existingBookings, onAddBooking, onNavigateToStudio)
 ```
 
-### Planned tree (not mounted)
+**Planned refactors (not built):** a `RequestFormPage` wrapper, `TagSelector`, `ScheduleFilterBar`, `BookingTable` / `BookingRow`, and `EmptyStateNotice`. The current pages render those controls and rows inline.
 
-```text
-Navbar (props: activeView, setActiveView, activeEvent, events, onSelectEvent, conflictCount)
-
-[View 2] RequestFormPage
-└── SpaceRequestForm (props: activeEvent, existingBookings, onAddBooking, onNavigateToStudio)
-     └── TagSelector (props: availableTags, selectedTags, onToggleTag)
-
-[View 3] ScheduleLookupPage
-├── ScheduleFilterBar (props: searchQuery, statusFilter, onSearchChange, onFilterChange)
-├── BookingTable / BookingList (props: filteredBookings, zones, onJumpToMap, onDeleteBooking)
-│    └── BookingRow (props: booking, assignedZoneLabel, status, onJumpToMap, onDelete)
-└── EmptyStateNotice (conditional: shown when filteredBookings.length === 0)
-```
-
-**Existing but unused:** `StudioStatsBar`, `ParticipantSidebar`, and `ConflictInspector`. `ConflictInspector` expects an array of conflicts, but `checkConflicts` returns `{ byZone, deadZones }`, so it needs adapting before it can be mounted.
+**Existing but unused:** `StudioStatsBar` is tracked in `src/components/` but is not imported by any page. `ConflictInspector` and `ParticipantSidebar` were removed from the repository in commit `0c7b616`; the Floorplan Studio shows conflict reasons directly on `ZoneTile`.
 
 ---
 
@@ -239,9 +232,9 @@ Navbar (props: activeView, setActiveView, activeEvent, events, onSelectEvent, co
 
 The mock data is plain arrays of objects. Each object uses the same field names as the CA2 table below so the data can move into the database later. User ids are placeholders until CA2 adds authentication.
 
-- **`mockEvents`:** defines 2 event presets (`"CCA Fair, Hall A"` and `"Book Convention, Atrium"`), operating hours (`9`–`21`), and 2D grid dimensions (`rows: 3, cols: 4`).
-- **`mockZones`:** contains 12 zone objects per event (`B1`–`B12`), each storing grid coordinates (`row`, `col`), area label (`"Entrance"`, `"Center"`, `"Back Corner"`), and physical trait arrays (`["hasPower", "wideAisle", "corner"]`).
-- **`mockBookings`:** holds 10 realistic bookings per event, including **pre-seeded double-booking, neighbor-clash, and missing-trait conflicts** at `14:00` so conflict detection and time scrubbing are immediately demonstrable on first load.
+- **`mockEvents`:** defines 2 event presets (`"CCA Fair, Hall A"` and `"Book Convention, Atrium"`), operating hours (`9`-`21`), and 2D grid dimensions (`rows: 3, cols: 4`).
+- **`mockZones`:** contains 12 zone objects per event (`B1`-`B12`), each storing grid coordinates (`row`, `col`), area label (`"Entrance"`, `"Center"`, `"Back Corner"`), and physical trait arrays (`["hasPower", "wideAisle", "corner"]`). Zone ids repeat across the two presets; records are always filtered by `eventId` first. CA2 will assign unique database ids.
+- **`mockBookings`:** holds 10 realistic bookings per event, including **pre-seeded double-booking, neighbor-clash, and missing-trait conflicts** at `14:00` so conflict detection and time scrubbing are immediately demonstrable on first load. In the CCA Fair, B1 is shared by Robotics Club and Coding Club, B6/B7 are Loud next to Quiet, and B9's Makerspace Demo is missing power and aisle space. Book Convention seeds the same conflict types with different bookings.
 
 ### CA2 data entities (`src/data/mockEntities.js`)
 
@@ -288,55 +281,79 @@ The mock data is plain arrays of objects. Each object uses the same field names 
 
 ### Team Ownership Summary
 
-_(Edit rows to match 2 or 3 students and replace bracketed fields with actual file paths and commit hashes.)_
+_(Members are listed by first name. Commit references point to work on the master branch.)_
 
-| Student                      | Owned page, component, or feature                                                                                                                                                                                                | Target files (to be created)                                                                                                                            | Commit references  |
-| :--------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------- |
-| [Student 1 Name (StudentID)] | **Floorplan Studio & Rule Engine:** Built the 2D `FloorGrid`, `ZoneTile` conditional conflict glows, and spatial/time-overlap validation logic (`requires`, `spreadTag`, `drawLevel`, Manhattan neighbor checks). | `src/pages/FloorplanStudioPage.jsx`, `src/components/FloorGrid.jsx`, `src/components/ZoneTile.jsx`, `src/utils/conflictChecker.js`                      | `[commit pending]` |
-| [Student 2 Name (StudentID)] | **Time Scrubber & Assignment Controls (planned):** Will build the `TimeScrubber` range slider, `ParticipantSidebar` click-to-assign queue, `ConflictInspector` explanations, and `StudioStatsBar`.                               | `src/components/TimeScrubber.jsx`, `src/components/ParticipantSidebar.jsx`, `src/components/ConflictInspector.jsx`, `src/components/StudioStatsBar.jsx` | `[commit pending]` |
-| [Student 3 Chan Jia Xi Joshua (25045878)] | **Request Intake, Schedule Lookup & Mock Presets (planned):** Will build `SpaceRequestForm` with inline validation/feedback, `ScheduleLookupPage` search/filter/empty states, `Navbar`, and `mockEvents.js` presets.             | `src/components/Navbar.jsx`, `src/components/SpaceRequestForm.jsx`, `src/pages/ScheduleLookupPage.jsx`, `src/data/mockEvents.js`                        | `f28cf930a6c1ae4cb0d7be07aa458a3dbcb1bda4`, `1751a0db2562a2b22f025416120dc555a66d0d92` |
-
-The target file paths and `[commit pending]` markers must be replaced with actual files and commit hashes before submission.
-
-Every row must name at least one page, component, or feature, one file, and one commit or `[commit pending]`.
+| Student | Owned page, component, or feature                                                                                                                                                                                                | Files                                                                                                                            | Commit references  |
+| :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- | :----------------- |
+| Xavier  | **Floorplan Studio & Rule Engine:** Built the 2D `FloorGrid`, `ZoneTile` conditional conflict glows, and spatial/time-overlap validation logic (`requires`, `spreadTag`, `drawLevel`, Manhattan neighbor checks). | `src/pages/FloorplanStudioPage.js`, `src/components/FloorGrid.js`, `src/components/ZoneTile.js`, `src/utils/conflictChecker.js`                      | `3ce35cb`, `71526bd` |
+| Bryan   | **Time Scrubber & Assignment Controls:** Built the `TimeScrubber` range slider, `AssignmentPanel` Active/All/Unassigned filters, trait filter, requirement-aware booth options, and time-coloured assignment rows. | `src/components/TimeScrubber.js`, `src/components/AssignmentPanel.js`, `src/components/TimeScrubber.css`, `src/components/AssignmentPanel.css` | `8e8607e`, `16fb912`, `75ce841` |
+| Joshua  | **Request Intake, Schedule Lookup, Navigation & Event Presets:** Built `SpaceRequestForm` with inline validation/feedback and duplicate-title checks, `ScheduleLookupPage` search/filter/sort/empty states, the `Navbar` with event picker and active view, and the `mockEvents.js` presets. | `src/components/Navbar.js`, `src/components/SpaceRequestForm.js`, `src/pages/ScheduleLookupPage.js`, `src/data/mockEvents.js`                        | `f28cf93`, `1751a0d` |
 
 ### Individual contribution evidence
 
-| Student                      | 3-minute code explanation video | Improvement made after testing |
-| :--------------------------- | :------------------------------ | :----------------------------- |
-| [Student 1 Name (StudentID)] | `[Video link]`                  | `[What changed and why]`       |
-| [Student 2 Name (StudentID)] | `[Video link]`                  | `[What changed and why]`       |
-| [Student 3 Chan Jia Xi Joshua (StudentID)] | `[Video link]`                  | `[What changed and why]`       |
+| Student | Improvement made after testing |
+| :------ | :----------------------------- |
+| Xavier  | Added an event picker to the navbar so organisers can switch between multiple floor plan presets, with each event's zones and bookings loading and the scrubber resetting to 09:00. |
+| Bryan   | Added a booth-trait filter with requirement-aware disabled options, timing-based participant row colours, 30-minute scrubber steps with half-hour labels and quarter-based colour bands, and grey occupied-booth styling while preserving conflict states. |
+| Joshua  | Added additional Schedule Lookup filters (status, draw level, and sort order) plus search across booking titles, categories, and draw levels so bookings can be found more easily. |
 
-Each video explains one component or function the student wrote, in their own words, and points to the file listed in the ownership table.
-
-2-person teams: delete the third row in both tables and redistribute all of its work: Navbar, SpaceRequestForm, ScheduleLookupPage, and the mockEvents presets.
+Each member records a 3-minute code explanation in their own words, points to the file listed in the ownership table, and submits it in the separate video zip.
 
 ---
 
 ## Repository and commit insights
-Default branch: master (update if the GitHub repository uses main)
-GitHub Insights counts commits on the default branch, so every member must push before the screenshot is taken.
 
-### GitHub commit insights
-
-| Evidence                        | File                              | Status          |
-| :------------------------------ | :-------------------------------- | :-------------- |
-| Contributor commit distribution | `screenshots/github-insights.png` | Pending capture |
-
-Capture GitHub, Insights, Contributors after all members have pushed.
+Default branch: `master` (verified with `git branch --show-current`). GitHub's contributor commit distribution is available dynamically under the repository's **Insights → Contributors** tab, so no screenshot is stored in the repository. All members' commit references are listed in the ownership table above.
 
 ---
 
 ## Frontend screenshots
 
-| View             | File                               | What to show                                             | Status          |
-| :--------------- | :--------------------------------- | :------------------------------------------------------- | :-------------- |
-| Floorplan Studio | `screenshots/floorplan-studio.png` | 2D grid, one red tile, one amber tile, scrubber at 14:00 | Pending capture |
-| Request Form     | `screenshots/request-form.png`     | Filled form with one validation error visible            | Pending capture |
-| Schedule Lookup  | `screenshots/schedule-lookup.png`  | Conflict filter and Jump to Hour action                  | Pending capture |
+| View             | File                               | What it shows                                                          | Status   |
+| :--------------- | :--------------------------------- | :--------------------------------------------------------------------- | :------- |
+| Floorplan Studio | `screenshots/floorplan-studio.png` | Default 09:00 grid with the dead-zone notice              | Captured |
+| Request Form     | `screenshots/request-form.png`     | Filled form with one end-hour validation error visible                 | Captured |
+| Schedule Lookup  | `screenshots/schedule-lookup.png`  | Status filter set to Conflict and Jump to hour actions                 | Captured |
 
-Capture these after the views work, save them with the exact filenames, and add image embeds only for files that exist. The CA1 brief allows screenshots, but the GitHub Insights capture is required.
+Click any screenshot to open the full-resolution image.
+
+### Floorplan Studio at 09:00
+
+<p align="center">
+  <a href="screenshots/floorplan-studio.png">
+    <img src="screenshots/floorplan-studio.png" alt="Floorplan Studio at 09:00 showing the grid, assignments panel, and the Center and Back Corner dead-zone notice" width="1200">
+  </a>
+</p>
+
+<p align="center">
+  <sub>At 09:00, the blue notice reports Center and Back Corner as dead zones because neither area has an active Anchor. Scrub to 14:00 to see the seeded red and amber clashes.</sub>
+</p>
+
+### Space Request Form: validation feedback
+
+<p align="center">
+  <a href="screenshots/request-form.png">
+    <img src="screenshots/request-form.png" alt="Space Request Form filled with Chess Club details and an end-hour validation error" width="1200">
+  </a>
+</p>
+
+<p align="center">
+  <sub>A filled request with an end hour equal to the start hour; the inline error clears once the time window is valid.</sub>
+</p>
+
+### Schedule Lookup: conflict filter
+
+<p align="center">
+  <a href="screenshots/schedule-lookup.png">
+    <img src="screenshots/schedule-lookup.png" alt="Schedule Lookup filtered to conflict bookings with Jump to hour and Delete actions" width="1200">
+  </a>
+</p>
+
+<p align="center">
+  <sub>Status is filtered to Conflict; each row offers Jump to hour and Delete.</sub>
+</p>
+
+The screenshots come from the production build.
 
 ---
 
@@ -344,32 +361,32 @@ Capture these after the views work, save them with the exact filenames, and add 
 
 ### Build and behavior
 
-- [ ] Three views render and switch from the navbar.
+- [x] Three views render and switch from the navbar, with the active view highlighted.
 - [x] The assignment dropdowns assign, move, and unassign a participant.
 - [x] The time scrubber filters bookings at the selected hour.
-- [x] Red, amber, and blue conflict states appear with a text reason.
-- [ ] The request form rejects empty fields, `endHour <= startHour`, and duplicate titles.
-- [ ] Schedule search, status filter, empty state, and Jump to Hour work.
-- [x] `npm test -- --watchAll=false` passes for the CRA starter test.
-- [x] `npm run build` succeeds for the current starter.
-- [ ] Add tests for the three CA1 views and rerun `npm test -- --watchAll=false`.
+- [x] Red and amber clash states appear with a text reason, and dead zones appear as a blue notice.
+- [x] The request form rejects empty fields, `endHour <= startHour`, duplicate titles, and out-of-range hours.
+- [x] Schedule search, status/draw-level filters, empty state, Jump to Hour, and Delete work.
+- [x] `npm test -- --watchAll=false` passes (4 suites, 12 tests).
+- [x] `npm run build` succeeds.
+- [x] Automated tests cover the rule engine, Floorplan Studio, request form, and navbar/app switching.
 
 ### Evidence and submission
 
-- [ ] The ownership and individual-evidence tables are complete for 2 or 3 members with real names and IDs.
-- [ ] Each member has commits on the repository's default branch.
-- [ ] Each member's 3-minute code explanation video is linked.
-- [ ] Each member has one improvement note tied to testing or feedback.
-- [ ] The repository URL is filled in both the setup command and the repository section, and the lecturer is a collaborator.
-- [ ] The prototype status callout matches the final state of the build.
-- [ ] The GitHub Insights screenshot is captured after all commits.
-- [ ] Frontend screenshots are captured and embedded (currently pending in the screenshot table).
+- [x] The ownership table lists all three members, their files, and commit references.
+- [x] Each member has commits on the repository's default branch.
+- [ ] Each member's 3-minute code explanation video is included in the separate video zip.
+- [x] Each member has one improvement note tied to testing or feedback.
+- [x] The repository URL is filled in both the setup command and the repository section.
+- [x] The lecturer is added as a collaborator in the GitHub repository settings.
+- [x] The prototype status callout matches the final state of the build.
+- [x] Frontend screenshots are captured and embedded.
 - [x] Research links are filled in, or unsourced numbers are removed.
 - [x] The AI use statement names the tools and the work they assisted.
 - [ ] The zip contains the React frontend source folder (excluding `node_modules`) and `README.md`, is named `C304_CA1_StudentID_StudentName`, and is submitted to SA by 7 Dec 2026, 8 AM; each member submits their own zip individually to their own SA, as required by PDF Section 7.
 
 ## Academic integrity and AI use
 
-- AI tools were used to draft and edit this README, check the setup commands against `package.json`, and review Markdown structure and links.
+- AI tools, including the OpenCode coding agent (DeepSeek V4.1 Flash), were used to draft and edit this README, implement and review React components and styles, debug tests, and check the setup commands against `package.json`.
 - Before submission, every member must review, test, and be able to explain the code they own.
 - All AI-assisted content will be verified by the team before submission; no unverified AI output will be submitted.

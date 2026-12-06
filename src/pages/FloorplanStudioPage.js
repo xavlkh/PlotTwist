@@ -46,7 +46,6 @@ function FloorplanStudioPage(props) {
             <div className="studio-legend">
               <span className="legend legend--red">Hard clash</span>
               <span className="legend legend--amber">Neighbour clash</span>
-              <span className="legend legend--blue">Dead zone</span>
             </div>
           </div>
 

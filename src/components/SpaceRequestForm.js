@@ -1,4 +1,4 @@
-import React, {use, useState} from 'react';
+import React, {useState} from 'react';
 import './SpaceRequestForm.css';
 
 function SpaceRequestForm(props) {
@@ -20,9 +20,9 @@ function SpaceRequestForm(props) {
         'wideAisle',
     ];
 
-    const avalilableSpreadTags = [
+    const availableSpreadTags = [
         'Quiet',
-        'Louder',
+        'Loud',
         'HighQueue',
     ];
 
@@ -43,6 +43,15 @@ function SpaceRequestForm(props) {
 
         if (title.trim() === '') {
             nextErrors.title = 'Booking title is required.';
+        } else {
+            const existingBookings = props.existingBookings || [];
+            const duplicateTitle = existingBookings.some(function (booking) {
+                return booking.title.trim().toLowerCase() === title.trim().toLowerCase();
+            });
+
+            if (duplicateTitle) {
+                nextErrors.title = 'A booking with this title already exists.';
+            }
         }
 
         if (category.trim() === '') {
@@ -50,15 +59,16 @@ function SpaceRequestForm(props) {
         }
 
         if (endHour <= startHour) {
-            nextErrors.time = 'End hours must be later than start hours.';
+            nextErrors.time = 'End hour must be later than start hour.';
+        } else if (endHour > props.activeEvent.endHour) {
+            nextErrors.endHour = 'End hour must be within event hours.';
         }
 
-        if (startHour < props.activeEvent.startHour) {
-            nextErrors.startHour = 'Start hours is outside of event hours.';
-        }
-
-        if (startHour > props.activeEvent.startHour) {
-            nextErrors.startHour = 'Start hours is outside of event hours.';
+        if (
+            startHour < props.activeEvent.startHour ||
+            startHour >= props.activeEvent.endHour
+        ) {
+            nextErrors.startHour = 'Start hour must be within event hours.';
         }
 
         setErrors(nextErrors);
@@ -80,7 +90,7 @@ function SpaceRequestForm(props) {
             userId: 'current-user',
             title: title,
             category: category,
-            requirements: requirements,
+            requires: requirements,
             spreadTag: spreadTag || null,
             drawLevel: drawLevel,
             startHour: Number(startHour),
@@ -98,6 +108,7 @@ function SpaceRequestForm(props) {
         setNotes('');
         setRequirements([]);
         setSpreadTag('');
+        setDrawLevel('');
         setErrors({});
         setSuccessMessage('Space request submitted successfully.');
     }
@@ -156,7 +167,7 @@ function SpaceRequestForm(props) {
                         <label key={requirement}>
                             <input
                                 type="checkbox"
-                                checked={requirement.includes(requirement)}
+                                checked={requirements.includes(requirement)}
                                 onChange={function () {
                                     toggleRequirement(requirement);
                                 }}
@@ -178,7 +189,7 @@ function SpaceRequestForm(props) {
                 >
                     <option value="">None</option>
 
-                    {avalilableSpreadTags.map(function (tag) {
+                    {availableSpreadTags.map(function (tag) {
                         return (
                             <option value={tag} key={tag}>
                                 {tag}
@@ -199,8 +210,8 @@ function SpaceRequestForm(props) {
                 >
                     <option value="">Select draw level</option>
                     <option value="Anchor">Anchor</option>
-                    <option value="Anchor">Standard</option>
-                    <option value="Anchor">Quiet</option>
+                    <option value="Standard">Standard</option>
+                    <option value="Quiet">Quiet</option>
                 </select>
             </div>
 

@@ -106,10 +106,6 @@
   background: #c47a12;
 }
 
-.legend--blue::before {
-  background: #2563eb;
-}
-
 .dead-zone-notice {
   margin: 16px 0 0;
   padding: 10px 12px;

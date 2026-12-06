@@ -53,12 +53,30 @@
 
 .app-navbar__event {
   justify-self: end;
-  max-width: 220px;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 320px;
   color: #697386;
   font-size: 0.82rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+}
+
+.app-navbar__event select {
+  max-width: 230px;
+  padding: 6px 8px;
+  border: 1px solid #e5e9f2;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #202536;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.app-navbar__event select:focus-visible {
+  outline: 2px solid #5146d8;
+  outline-offset: 1px;
 }
 
 @media (max-width: 640px) {
@@ -73,6 +91,14 @@
   }
 
   .app-navbar__event {
+    max-width: 180px;
+  }
+
+  .app-navbar__event span {
+    display: none;
+  }
+
+  .app-navbar__event select {
     max-width: 180px;
   }
 }

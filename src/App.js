@@ -7,10 +7,14 @@ import ScheduleLookupPage from './pages/ScheduleLookupPage';
 import SpaceRequestForm from './components/SpaceRequestForm';
 
 function App() {
-  const event = mockEvents[0];
+  const [activeEventId, setActiveEventId] = useState(mockEvents[0].id);
   const [bookings, setBookings] = useState(mockBookings);
-  const [selectedHour, setSelectedHour] = useState(event.startHour);
+  const [selectedHour, setSelectedHour] = useState(mockEvents[0].startHour);
   const [currentView, setCurrentView] = useState('floorplan');
+
+  const event = mockEvents.find(function (item) {
+    return item.id === activeEventId;
+  });
 
   const eventZones = mockZones.filter(function (zone) {
     return zone.eventId === event.id;
@@ -27,6 +31,15 @@ function App() {
 
   function handleNavigateToStudio() {
     setCurrentView('floorplan');
+  }
+
+  function handleSelectEvent(eventId) {
+    const nextEvent = mockEvents.find(function (item) {
+      return item.id === eventId;
+    });
+
+    setActiveEventId(eventId);
+    setSelectedHour(nextEvent.startHour);
   }
 
   function handleAssignBooking(bookingId, zoneId) {
@@ -47,12 +60,16 @@ function App() {
   return (
     <>
       <Navbar
-        eventName={event.title}
+        events={mockEvents}
+        activeEventId={event.id}
+        activeView={currentView}
+        onSelectEvent={handleSelectEvent}
         onNavigate={setCurrentView}
       />
 
       {currentView === 'floorplan' && (
         <FloorplanStudioPage
+          key={event.id}
           event={event}
           zones={eventZones}
           bookings={eventBookings}
@@ -83,6 +100,7 @@ function App() {
 
       {currentView === 'space' && (
         <SpaceRequestForm
+          key={event.id}
           activeEvent={event}
           existingBookings={eventBookings}
           onAddBooking={handleAddBooking}
