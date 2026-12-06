@@ -27,7 +27,7 @@
 
 .schedule-controls {
   display: grid;
-  grid-template-columns: minmax(260px, 1fr) 220px 220px;
+  grid-template-columns: minmax(170px, 1fr) minmax(260px, 1.5fr) repeat(2, minmax(170px, 1fr));
   gap: 16px;
   margin-bottom: 20px;
   padding: 20px;
@@ -39,7 +39,8 @@
 
 .schedule-search,
 .schedule-status-filter,
-.schedule-draw-level-filter {
+.schedule-draw-level-filter,
+.schedule-sort-filter {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -276,6 +277,10 @@
 }
 
 @media (max-width: 900px) {
+  .schedule-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .schedule-table-header {
     display: none;
   }

@@ -5,6 +5,7 @@ function ScheduleLookupPage(props) {
     const [searchQuery, setSearchQuery] = useState('');
     const [statusFilter, setStatusFilter] = useState('all');
     const [drawLevelFilter, setDrawLevelFilter] = useState('all');
+    const [sortOption, setSortOption] = useState('time-asc');
 
     function getZoneLabel(zoneId) {
         const zone = props.zones.find(function (item) {
@@ -18,8 +19,8 @@ function ScheduleLookupPage(props) {
         return String(hour).padStart(2, '0') + ':00';
     }
 
-    const filteredBookings = props.bookings.filter(function(booking) {
-        const drawLevel = booking.drawLevel || 'Not set';
+    const filteredBookings = props.bookings.filter(function (booking) {
+        const drawLevel = booking.drawLevel || 'Not Set';
         const matchesSearch =
             booking.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
             booking.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -32,6 +33,18 @@ function ScheduleLookupPage(props) {
             drawLevelFilter === 'all' || drawLevel === drawLevelFilter;
 
         return matchesSearch && matchesStatus && matchesDrawLevel;
+    })
+    .sort(function (a, b) {
+        if (sortOption === 'status') {
+            const statusComparison = a.status.localeCompare(b.status);
+            return statusComparison || a.startHour - b.startHour;
+        }
+
+        const timeDifference = a.startHour - b.startHour;
+
+        return sortOption === 'time-desc'
+            ? -timeDifference
+            : timeDifference;
     });
 
     return (
@@ -46,6 +59,21 @@ function ScheduleLookupPage(props) {
             </header>
 
             <section className="schedule-controls" aria-label="Schedule filters">
+                <div className="schedule-sort-filter">
+                    <label htmlFor="schedule-sort">Sort By</label>
+                    <select
+                        id="schedule-sort"
+                        value={sortOption}
+                        onChange={function (event) {
+                            setSortOption(event.target.value);
+                        }}
+                    >
+                        <option value="time-asc">Time: Earliest First</option>
+                        <option value="time-desc">Time: Latest First</option>
+                        <option value="status">Status (A to Z)</option>
+                    </select>
+                </div>
+
                 <div className="schedule-search">
                     <label htmlFor="schedule-search">Search Bookings</label>
                     <input
