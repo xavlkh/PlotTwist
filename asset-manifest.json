@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/PlotTwist/static/css/main.8e6dc4f8.css",
+    "main.js": "/PlotTwist/static/js/main.d96072f7.js",
+    "static/js/453.7c0a0266.chunk.js": "/PlotTwist/static/js/453.7c0a0266.chunk.js",
+    "index.html": "/PlotTwist/index.html",
+    "main.8e6dc4f8.css.map": "/PlotTwist/static/css/main.8e6dc4f8.css.map",
+    "main.d96072f7.js.map": "/PlotTwist/static/js/main.d96072f7.js.map",
+    "453.7c0a0266.chunk.js.map": "/PlotTwist/static/js/453.7c0a0266.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.8e6dc4f8.css",
+    "static/js/main.d96072f7.js"
+  ]
+}
