@@ -10,5 +10,5 @@ test('renders the Floorplan Studio heading', () => {
 
 test('renders one assignment dropdown per active participant', () => {
   render(<App />);
-  expect(screen.getAllByRole('combobox')).toHaveLength(3);
+  expect(screen.getAllByRole('combobox')).toHaveLength(4);
 });

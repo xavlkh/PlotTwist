@@ -30,5 +30,5 @@ test('shows the seeded conflicts and active assignments at 14:00', () => {
     )
   ).toBeInTheDocument();
   expect(screen.getByText(/Back Corner has no Anchor draw/)).toBeInTheDocument();
-  expect(screen.getAllByRole('combobox')).toHaveLength(5);
+  expect(screen.getAllByRole('combobox')).toHaveLength(6);
 });

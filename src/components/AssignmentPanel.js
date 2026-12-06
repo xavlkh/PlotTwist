@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { formatHour,isBookingActiveAtHour } from '../utils/conflictChecker';
 import '../styles/AssignmentPanel.css';
+import { getTimingColor } from '../utils/timingColors';
 
 const TRAIT_LABELS = {
   hasPower: 'Power',
@@ -16,8 +17,15 @@ function formatTraits(traits, emptyLabel) {
   return names.length > 0 ? names.join(', ') : emptyLabel;
 }
 
+function zoneMatchesBooking(booking, zone) {
+  return booking.requires.every(function (requirement) {
+    return zone.traits.indexOf(requirement) !== -1;
+  });
+}
+
 function AssignmentPanel(props) {
     const [filter, setFilter] = useState('active');
+    const [traitFilter, setTraitFilter] = useState('all');
 
     const visibleBookings = props.bookings.filter(function (booking) {
       if (filter === 'all') {
@@ -72,6 +80,22 @@ function AssignmentPanel(props) {
         </button>
       </div>
 
+      <label className="assignment-panel__trait-filter">
+        <span>Filter booths by trait</span>
+
+        <select
+          value={traitFilter}
+          onChange={function (event) {
+            setTraitFilter(event.target.value);
+          }}
+        >
+          <option value="all">All traits</option>
+          <option value="hasPower">Power</option>
+          <option value="wideAisle">Wide aisle</option>
+          <option value="corner">Corner</option>
+          <option value="Anchor">Anchor</option>
+        </select>
+      </label>
       {visibleBookings.length === 0 ? (
         <p className="assignment-panel__empty">
           No participants are active at this hour.
@@ -83,7 +107,8 @@ function AssignmentPanel(props) {
               return zone.id === booking.zoneId;
               });
             return (
-              <div className="assignment-row" key={booking.id}>
+              <div
+                className={'assignment-row assignment-row--' +getTimingColor(booking.startHour)}key={booking.id}>
                 <div className="assignment-row__info">
                   <span className="assignment-row__name">
                     {booking.title}
@@ -107,10 +132,29 @@ function AssignmentPanel(props) {
                 >
                   <option value="">Unassigned</option>
                   {props.zones.map(function (zone) {
+                    const matchesRequirements = zoneMatchesBooking(
+                      booking,
+                      zone
+                    );
+
+                    const matchesTrait =
+                      traitFilter === 'all' ||
+                      zone.traits.indexOf(traitFilter) !== -1;
+
+                    if (!matchesTrait && zone.id !== booking.zoneId) {
+                      return null;
+                    }
+
                     return (
-                      <option value={zone.id} key={zone.id}>
+                      <option
+                        value={zone.id}
+                        key={zone.id}
+                        disabled={!matchesRequirements}
+                      >
                         {zone.label} · {zone.areaName} ·{' '}
-                        {formatTraits(zone.traits, 'No special traits')}
+                        {matchesRequirements
+                          ? 'Compatible'
+                          : 'Missing requirements'}
                       </option>
                     );
                   })}

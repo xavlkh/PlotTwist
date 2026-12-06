@@ -9,6 +9,7 @@ export function formatHour(hour) {
   return String(hour).padStart(2, '0') + ':00';
 }
 
+
 function addReason(zoneResult, level, reason) {
   if (zoneResult.reasons.indexOf(reason) === -1) {
     zoneResult.reasons.push(reason);

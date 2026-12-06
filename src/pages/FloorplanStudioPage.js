@@ -2,10 +2,8 @@ import React from 'react';
 import TimeScrubber from '../components/TimeScrubber';
 import FloorGrid from '../components/FloorGrid';
 import AssignmentPanel from '../components/AssignmentPanel';
-import {
-  checkConflicts,
-  formatHour,
-} from '../utils/conflictChecker';
+import {checkConflicts} from '../utils/conflictChecker';
+import {formatTimingHour as formatHour} from '../utils/timingColors'
 import '../styles/FloorplanStudioPage.css';
 
 function FloorplanStudioPage(props) {

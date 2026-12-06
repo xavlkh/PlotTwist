@@ -1,26 +1,32 @@
 import React from 'react';
+import { getTimingColor, formatTimingHour } from '../utils/timingColors';
 import '../styles/TimeScrubber.css';
 
 function TimeScrubber(props) {
-    return (
-    <div className="time-scrubber">
-        <label htmlFor="time-slider">
-        Selected time: {String(props.selectedHour).padStart(2, '0')}:00
-        </label>
+  return (
+    <div
+      className={
+        'time-scrubber time-scrubber--' +
+        getTimingColor(props.selectedHour)
+      }
+    >
+      <label htmlFor="time-slider">
+        Selected time: {formatTimingHour(props.selectedHour)}
+      </label>
 
-        <input
+      <input
         id="time-slider"
         type="range"
         min={props.startHour}
         max={props.endHour}
-        step="1"
+        step="0.5"
         value={props.selectedHour}
         onChange={(event) =>
-            props.onHourChange(Number(event.target.value))
+          props.onHourChange(Number(event.target.value))
         }
-        />
+      />
     </div>
-    );
+  );
 }
 
 export default TimeScrubber;

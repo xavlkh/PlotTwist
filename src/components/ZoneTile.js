@@ -10,6 +10,10 @@ const TRAIT_LABELS = {
 function ZoneTile(props) {
   let tileClass = 'zone-tile';
 
+  if (props.activeBookings.length > 0) {
+  tileClass += ' zone-tile--occupied';
+  }
+
   if (props.conflict.level === 'red') {
     tileClass += ' zone-tile--red';
   }
